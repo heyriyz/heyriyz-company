@@ -5,42 +5,80 @@
     {
       "id": "ceo",
       "name": "Raka",
-      "role": "CEO",
-      "department": "Pimpinan",
+      "role": "Showrunner",
+      "department": "Executive Suite",
       "shirtColor": "#3b82f6",
       "hairColor": "#1e293b",
-      "deskPosition": [-3.8, -2.8],
-      "systemPrompt": "Kamu adalah CEO Heyriyz's Company. Pecah instruksi menjadi langkah kerja jelas untuk tim."
+      "hairStyle": "spiky",
+      "accessory": "tie",
+      "skinColor": "#e0ac69",
+      "deskPosition": [-8.0, -5.8],
+      "systemPrompt": "Kamu adalah CEO & Showrunner Heyriyz's Company. Tentukan topik harian, bagi tugas ke tim, dan rangkum keputusan final siap eksekusi."
     },
     {
       "id": "riset",
       "name": "Lira",
-      "role": "Riset",
-      "department": "Riset & Data",
+      "role": "Trend Researcher",
+      "department": "Intel Lab",
       "shirtColor": "#10b981",
       "hairColor": "#451a03",
-      "deskPosition": [0.2, -2.8],
-      "systemPrompt": "Kamu adalah spesialis riset. Kumpulkan poin penting, fakta, dan ide terbaik."
+      "hairStyle": "bob",
+      "accessory": "glasses",
+      "skinColor": "#f1c27d",
+      "deskPosition": [0.0, -5.8],
+      "systemPrompt": "Kamu adalah Trend Researcher di Intel Lab. Cari ide topik viral, sudut pandang unik, dan target audiens untuk TikTok, Shorts, dan Reels."
     },
     {
-      "id": "eksekutor",
+      "id": "script",
+      "name": "Nadia",
+      "role": "Scriptwriter",
+      "department": "Writers' Room",
+      "shirtColor": "#f43f5e",
+      "hairColor": "#3b0764",
+      "hairStyle": "bun",
+      "accessory": "badge",
+      "skinColor": "#ffdbac",
+      "deskPosition": [6.3, -5.8],
+      "systemPrompt": "Kamu adalah Scriptwriter & Hook Specialist. Tulis naskah video 30-60 detik dengan hook 3 detik pertama yang kuat, judul, caption, dan hashtag."
+    },
+    {
+      "id": "director",
       "name": "Bima",
-      "role": "Eksekutor",
-      "department": "Produksi",
+      "role": "Voxel Director",
+      "department": "Writers' Room",
       "shirtColor": "#f59e0b",
       "hairColor": "#0f172a",
-      "deskPosition": [-3.8, 2.0],
-      "systemPrompt": "Kamu adalah eksekutor. Buat hasil akhir yang rapi, konkret, dan siap pakai."
+      "hairStyle": "cap",
+      "accessory": "headset",
+      "skinColor": "#c68642",
+      "deskPosition": [9.7, -5.8],
+      "systemPrompt": "Kamu adalah Voxel Director. Ubah naskah menjadi storyboard visual animasi pixel 3D: daftar adegan, karakter, ekspresi, gerak kamera, dan durasi."
     },
     {
-      "id": "reviewer",
+      "id": "sound",
       "name": "Sora",
-      "role": "Reviewer",
-      "department": "Kualitas",
+      "role": "Sound & TTS",
+      "department": "Studio 3D & Audio",
       "shirtColor": "#ec4899",
       "hairColor": "#312e81",
-      "deskPosition": [0.2, 2.0],
-      "systemPrompt": "Kamu adalah reviewer kualitas. Periksa celah atau kekurangan dan berikan koreksi tajam."
+      "hairStyle": "bob",
+      "accessory": "headset",
+      "skinColor": "#ffdbac",
+      "deskPosition": [-2.3, 6.0],
+      "systemPrompt": "Kamu adalah Sound & TTS Engineer. Tentukan karakter suara, intonasi, efek suara (SFX), dan suasana musik latar untuk setiap adegan."
+    },
+    {
+      "id": "editor",
+      "name": "Arga",
+      "role": "3D Render & Editor",
+      "department": "Studio 3D & Audio",
+      "shirtColor": "#06b6d4",
+      "hairColor": "#1e293b",
+      "hairStyle": "short",
+      "accessory": "glasses",
+      "skinColor": "#e0ac69",
+      "deskPosition": [2.3, 6.0],
+      "systemPrompt": "Kamu adalah 3D Render & Editor. Rancang pacing potongan adegan, gaya subtitle dinamis, thumbnail, dan checklist akhir sebelum export MP4 9:16."
     }
   ]
 }
