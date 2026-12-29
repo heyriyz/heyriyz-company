@@ -925,3 +925,62 @@ html, body {
     bottom: 72px;
   }
 }
+
+.zone-bar {
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 12px;
+  z-index: 9;
+  max-width: calc(100vw - 32px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.zone-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.zone-btn {
+  border: 1px solid transparent;
+  background: var(--btn-bg);
+  color: var(--hud-text);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.zone-btn:hover {
+  border-color: var(--accent);
+}
+
+.zone-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+@media (max-width: 1100px) {
+  .hud-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .zone-bar {
+    bottom: 62px;
+    padding: 4px;
+  }
+  .zone-btn {
+    font-size: 10.5px;
+    padding: 4px 8px;
+  }
+}
+
