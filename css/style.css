@@ -896,3 +896,30 @@ html, body {
     bottom: 72px;
   }
 }
+
+.span-2 {
+  grid-column: span 2;
+  min-width: 0;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field.hidden,
+.modal-actions.hidden,
+.progress-wrap.hidden,
+.error-box.hidden,
+.test-result.hidden {
+  display: none;
+}
+
+.input-with-btn input {
+  flex: 1;
+  min-width: 0;
+}
+
+.input-with-btn .mini-btn {
+  flex-shrink: 0;
+}
+
