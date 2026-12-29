@@ -1,4 +1,5 @@
 const STORAGE_KEY = "heyriyz_company_v1";
+const PREFS_KEY = "heyriyz_prefs_v1";
 
 const DEFAULT_COMPANY = {
   companyName: "Heyriyz's Company",
@@ -169,12 +170,14 @@ let hemiLight, sunLight, lampLight, neonStripMat;
 let currentTheme = "cozy";
 let isNight = false;
 let showLabels = true;
+let soundEnabled = true;
 let autoRotate = false;
 let selectedId = null;
 let focusGoal = null;
 let meetingTicker = 0;
 let meetingSpeakerIdx = 0;
 let toastTimer = null;
+let audioCtx = null;
 
 // Status misi AI
 let aiSettings = window.HeyriyzAI.loadSettings();
@@ -217,7 +220,69 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.remove("hidden");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 2900);
+}
+
+function loadPrefs() {
+  try {
+    const raw = localStorage.getItem(PREFS_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (_) {
+    return {};
+  }
+}
+
+function savePrefs() {
+  try {
+    localStorage.setItem(PREFS_KEY, JSON.stringify({
+      theme: currentTheme,
+      isNight,
+      showLabels,
+      soundEnabled
+    }));
+  } catch (_) {}
+}
+
+function playSound(type) {
+  if (!soundEnabled) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+
+    const now = audioCtx.currentTime;
+    const tone = (freq, start, dur, gainVal, endFreq = null) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now + start);
+      if (endFreq !== null) osc.frequency.linearRampToValueAtTime(endFreq, now + start + dur);
+      gain.gain.setValueAtTime(0.0001, now + start);
+      gain.gain.exponentialRampToValueAtTime(gainVal, now + start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + start);
+      osc.stop(now + start + dur + 0.02);
+    };
+
+    if (type === "step") {
+      tone(480, 0, 0.09, 0.04, 620);
+    } else if (type === "done") {
+      tone(523.25, 0, 0.14, 0.05);
+      tone(659.25, 0.11, 0.15, 0.05);
+      tone(783.99, 0.22, 0.24, 0.055);
+    } else if (type === "recruit") {
+      tone(440, 0, 0.09, 0.045, 660);
+      tone(660, 0.09, 0.14, 0.045, 880);
+    } else if (type === "error") {
+      tone(240, 0, 0.14, 0.045, 200);
+      tone(190, 0.16, 0.16, 0.04, 160);
+    } else if (type === "click") {
+      tone(600, 0, 0.045, 0.022);
+    }
+  } catch (_) {}
 }
 
 function lerpAngle(current, target, alpha) {
@@ -1036,6 +1101,7 @@ function triggerAllMeeting() {
     showToast("Tunggu misi AI selesai atau klik Hentikan.");
     return;
   }
+  playSound("click");
   runtimes.forEach((rt, idx) => {
     const spot = MEETING_SPOTS[idx % MEETING_SPOTS.length];
     const face = Math.atan2(4.85 - spot.x, 0.8 - spot.z);
@@ -1070,7 +1136,9 @@ function syncMissionTargetDropdown() {
 
 function updateProviderBadge() {
   const info = window.HeyriyzAI.PROVIDERS[aiSettings.provider] || window.HeyriyzAI.PROVIDERS.mock;
-  document.getElementById("ai-provider-badge").textContent = "AI: " + info.label;
+  const badge = document.getElementById("ai-provider-badge");
+  badge.textContent = "AI: " + info.label;
+  badge.title = "Model: " + (aiSettings.provider === "mock" ? "Simulasi offline" : aiSettings.model) + " — klik untuk buka AI Set";
 }
 
 function spawnEmployee(emp, enterFromDoor = false) {
@@ -1127,6 +1195,29 @@ function spawnEmployee(emp, enterFromDoor = false) {
   return rt;
 }
 
+function disposeRuntime(rt) {
+  if (rt.deskGroup) {
+    rt.deskGroup.traverse((obj) => obj.isMesh && removeFromArray(clickableMeshes, obj));
+    scene.remove(rt.deskGroup);
+    rt.deskMats.forEach((m) => m.key && themeRefs[m.key] && removeFromArray(themeRefs[m.key], m.mat));
+  }
+  rt.char.root.traverse((obj) => obj.isMesh && removeFromArray(clickableMeshes, obj));
+  scene.remove(rt.char.root);
+}
+
+function rebuildEmployees(nextEmployees) {
+  while (runtimes.length > 0) {
+    disposeRuntime(runtimes.pop());
+  }
+  companyData.employees = nextEmployees;
+  nextEmployees.forEach((emp) => spawnEmployee(emp, false));
+  document.getElementById("desk-card").classList.add("hidden");
+  selectedId = null;
+  updateSubtitle();
+  renderRosterList();
+  syncMissionTargetDropdown();
+}
+
 function removeEmployeeById(id) {
   if (isMissionRunning) {
     showToast("Tidak bisa memberhentikan karyawan saat misi berjalan.");
@@ -1135,14 +1226,7 @@ function removeEmployeeById(id) {
   const idx = runtimes.findIndex((r) => r.data.id === id);
   if (idx === -1) return;
   const rt = runtimes[idx];
-  if (rt.deskGroup) {
-    rt.deskGroup.traverse((obj) => obj.isMesh && removeFromArray(clickableMeshes, obj));
-    scene.remove(rt.deskGroup);
-    rt.deskMats.forEach((m) => m.key && themeRefs[m.key] && removeFromArray(themeRefs[m.key], m.mat));
-  }
-  rt.char.root.traverse((obj) => obj.isMesh && removeFromArray(clickableMeshes, obj));
-  scene.remove(rt.char.root);
-
+  disposeRuntime(rt);
   runtimes.splice(idx, 1);
   companyData.employees = runtimes.map((r) => r.data);
   saveToStorage();
@@ -1154,6 +1238,45 @@ function removeEmployeeById(id) {
   renderRosterList();
   syncMissionTargetDropdown();
   showToast(rt.data.name + " telah keluar dari kantor.");
+}
+
+function sanitizeEmployees(rawList) {
+  if (!Array.isArray(rawList) || rawList.length === 0) return null;
+  const usedSlots = [];
+  const clean = [];
+  rawList.forEach((raw, idx) => {
+    if (!raw || typeof raw !== "object") return;
+    const name = String(raw.name || "").trim().slice(0, 24);
+    const role = String(raw.role || "").trim().slice(0, 28);
+    if (!name || !role) return;
+
+    let deskPos = null;
+    if (Array.isArray(raw.deskPosition) && raw.deskPosition.length === 2 &&
+        Number.isFinite(Number(raw.deskPosition[0])) && Number.isFinite(Number(raw.deskPosition[1]))) {
+      deskPos = [Number(raw.deskPosition[0]), Number(raw.deskPosition[1])];
+    } else if (raw.deskPosition !== null) {
+      const slot = DESK_SLOTS.find(
+        ([sx, sz]) => !usedSlots.some((u) => Math.hypot(u[0] - sx, u[1] - sz) < 0.8)
+      );
+      if (slot) deskPos = slot;
+    }
+    if (deskPos) usedSlots.push(deskPos);
+
+    clean.push({
+      id: String(raw.id || ("emp_" + Date.now().toString(36) + "_" + idx)),
+      name,
+      role,
+      department: String(raw.department || "Umum").trim().slice(0, 32),
+      shirtColor: /^#[0-9a-fA-F]{6}$/.test(raw.shirtColor || "") ? raw.shirtColor : "#3b82f6",
+      hairColor: /^#[0-9a-fA-F]{6}$/.test(raw.hairColor || "") ? raw.hairColor : "#1e293b",
+      hairStyle: ["short", "bob", "spiky", "bun", "cap"].includes(raw.hairStyle) ? raw.hairStyle : "short",
+      accessory: ["badge", "glasses", "headset", "tie"].includes(raw.accessory) ? raw.accessory : "badge",
+      skinColor: /^#[0-9a-fA-F]{6}$/.test(raw.skinColor || "") ? raw.skinColor : "#f1c27d",
+      deskPosition: deskPos,
+      systemPrompt: String(raw.systemPrompt || ("Kamu adalah " + role + " di Heyriyz's Company.")).trim()
+    });
+  });
+  return clean.length > 0 ? clean : null;
 }
 
 function saveToStorage() {
@@ -1218,7 +1341,7 @@ function renderRosterList() {
   });
 }
 
-// === UI & LOGIKA MISI AI (TAHAP 4) ===
+// === UI & LOGIKA MISI AI ===
 function renderMessageCard(step) {
   const feed = document.getElementById("mission-feed");
   const empty = feed.querySelector(".feed-empty");
@@ -1318,7 +1441,6 @@ async function startMission(e) {
   document.getElementById("btn-run-mission").disabled = true;
   document.getElementById("btn-stop-mission").disabled = false;
 
-  // Kunci dan posisikan karyawan sesuai mode misi
   runtimes.forEach((rt, idx) => {
     const involved = mode !== "single" || rt.data.id === targetEmployeeId;
     rt.isSpeaking = false;
@@ -1349,6 +1471,7 @@ async function startMission(e) {
       signal: missionAbortController.signal,
       onStepStart({ index, total, employee, stepLabel }) {
         activeSpeakerId = employee.id;
+        playSound("step");
         const pct = Math.round((index / total) * 100);
         progBar.style.width = Math.max(8, pct) + "%";
         progText.textContent = "Giliran " + (index + 1) + "/" + total + ": " + employee.name + " (" + stepLabel + ") sedang berpikir...";
@@ -1369,6 +1492,21 @@ async function startMission(e) {
           refreshCardIfSelected(rt.data.id);
         });
         renderRosterList();
+      },
+      onRetry({ index, total, employee, attempt, maxRetries, status, waitMs }) {
+        const secs = (waitMs / 1000).toFixed(1);
+        progText.textContent =
+          "Giliran " + (index + 1) + "/" + total + " (" + employee.name + "): Server sibuk (" +
+          status + "), coba ulang " + attempt + "/" + maxRetries + " dalam " + secs + " dtk...";
+        const rt = runtimes.find((r) => r.data.id === employee.id);
+        if (rt) {
+          rt.char.bubble.set("Antre (" + status + "), ulang…", 120, {
+            sticky: true,
+            borderColor: "#f59e0b",
+            bgColor: "#0f172a",
+            textColor: "#fef3c7"
+          });
+        }
       },
       onStepDone({ index, total, step }) {
         stepsDone.push(step);
@@ -1399,6 +1537,7 @@ async function startMission(e) {
     renderHistoryList();
     actionsRow.classList.remove("hidden");
     progText.textContent = "Misi selesai (" + stepsDone.length + " kontribusi)!";
+    playSound("done");
     showToast("Diskusi tim AI selesai!");
     releaseMissionLocks(true);
   } catch (err) {
@@ -1406,6 +1545,7 @@ async function startMission(e) {
       progText.textContent = "Misi dihentikan.";
       showToast("Misi AI dihentikan.");
     } else {
+      playSound("error");
       errBox.textContent = err?.message || "Terjadi kendala saat memanggil AI.";
       errBox.classList.remove("hidden");
       progText.textContent = "Terjadi kendala pada panggilan AI.";
@@ -1438,17 +1578,24 @@ function populateAISettingsForm(providerOverride = null) {
   document.getElementById("ai-model-wrap").classList.toggle("hidden", provider === "mock");
 
   if (!providerOverride) {
-    document.getElementById("ai-api-key").value = cur.apiKey;
     document.getElementById("ai-max-tokens").value = cur.maxTokens;
     document.getElementById("ai-delay-ms").value = cur.delayMs;
   }
 
+  const keyEl = document.getElementById("ai-api-key");
+  keyEl.type = "password";
+  document.getElementById("btn-toggle-key").textContent = "Lihat";
+  keyEl.value = provider === cur.provider ? cur.apiKey : "";
+  keyEl.placeholder = "Tempel API Key / Token untuk " + info.label + "...";
+
   const endpointEl = document.getElementById("ai-endpoint");
-  endpointEl.value = (!providerOverride && cur.endpoint) ? cur.endpoint : info.defaultEndpoint;
+  endpointEl.value = (!providerOverride && cur.endpoint && provider === cur.provider)
+    ? cur.endpoint
+    : info.defaultEndpoint;
 
   const modelEl = document.getElementById("ai-model");
-  const modelValidForProvider = !providerOverride && cur.model && cur.provider === provider;
-  modelEl.value = modelValidForProvider ? cur.model : info.defaultModel;
+  const modelValid = cur.model && cur.provider === provider;
+  modelEl.value = modelValid ? cur.model : info.defaultModel;
 
   const dl = document.getElementById("ai-model-list");
   dl.innerHTML = "";
@@ -1468,7 +1615,7 @@ function collectAISettingsFromForm() {
     apiKey: document.getElementById("ai-api-key").value.trim(),
     model: document.getElementById("ai-model").value.trim(),
     maxTokens: Number(document.getElementById("ai-max-tokens").value) || 900,
-    delayMs: Number(document.getElementById("ai-delay-ms").value) || 1200
+    delayMs: Number(document.getElementById("ai-delay-ms").value) || 0
   };
 }
 
@@ -1484,7 +1631,7 @@ function buildDustMotes() {
 }
 
 function applyThemeAndLighting() {
-  const t = THEMES[currentTheme];
+  const t = THEMES[currentTheme] || THEMES.cozy;
   const bg = isNight ? t.skyNight : t.skyDay;
   scene.background = new THREE.Color(bg);
   scene.fog = new THREE.Fog(bg, 26, 62);
@@ -1527,29 +1674,54 @@ function applyThemeAndLighting() {
   }
 }
 
+function syncToolbarState() {
+  document.querySelectorAll(".theme-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.theme === currentTheme);
+  });
+  const btnDay = document.getElementById("btn-daynight");
+  btnDay.textContent = isNight ? "Malam" : "Siang";
+  btnDay.classList.toggle("active", isNight);
+
+  const btnLabels = document.getElementById("btn-labels");
+  btnLabels.classList.toggle("active", showLabels);
+  runtimes.forEach((rt) => (rt.char.labelSprite.visible = showLabels));
+
+  const btnSound = document.getElementById("btn-sound");
+  btnSound.textContent = soundEnabled ? "Suara" : "Bisu";
+  btnSound.classList.toggle("active", soundEnabled);
+}
+
 function setupUI() {
   document.querySelectorAll(".theme-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       currentTheme = btn.dataset.theme;
-      document.querySelectorAll(".theme-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+      syncToolbarState();
       applyThemeAndLighting();
+      savePrefs();
+      playSound("click");
     });
   });
 
-  const btnDay = document.getElementById("btn-daynight");
-  btnDay.addEventListener("click", () => {
+  document.getElementById("btn-daynight").addEventListener("click", () => {
     isNight = !isNight;
-    btnDay.textContent = isNight ? "Malam" : "Siang";
-    btnDay.classList.toggle("active", isNight);
+    syncToolbarState();
     applyThemeAndLighting();
+    savePrefs();
+    playSound("click");
   });
 
-  const btnLabels = document.getElementById("btn-labels");
-  btnLabels.addEventListener("click", () => {
+  document.getElementById("btn-labels").addEventListener("click", () => {
     showLabels = !showLabels;
-    btnLabels.classList.toggle("active", showLabels);
-    runtimes.forEach((rt) => (rt.char.labelSprite.visible = showLabels));
+    syncToolbarState();
+    savePrefs();
+  });
+
+  document.getElementById("btn-sound").addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    syncToolbarState();
+    savePrefs();
+    if (soundEnabled) playSound("click");
+    showToast(soundEnabled ? "Suara notifikasi aktif." : "Suara notifikasi dibisukan.");
   });
 
   const btnRotate = document.getElementById("btn-rotate");
@@ -1594,11 +1766,14 @@ function setupUI() {
     renderHistoryList();
   });
 
-  document.getElementById("mission-mode").addEventListener("change", (e) => {
-    const mode = e.target.value;
+  const missionModeEl = document.getElementById("mission-mode");
+  const syncMissionModeUI = () => {
+    const mode = missionModeEl.value;
     document.getElementById("mission-target-wrap").classList.toggle("hidden", mode !== "single");
     document.getElementById("mission-summary").disabled = mode !== "pipeline";
-  });
+  };
+  missionModeEl.addEventListener("change", syncMissionModeUI);
+  syncMissionModeUI();
 
   document.getElementById("mission-form").addEventListener("submit", startMission);
   document.getElementById("btn-stop-mission").addEventListener("click", () => {
@@ -1650,10 +1825,9 @@ function setupUI() {
     if (!selectedId) return;
     missionDrawer.classList.remove("hidden");
     document.getElementById("tab-live").click();
-    document.getElementById("mission-mode").value = "single";
-    document.getElementById("mission-target-wrap").classList.remove("hidden");
+    missionModeEl.value = "single";
+    syncMissionModeUI();
     document.getElementById("mission-target").value = selectedId;
-    document.getElementById("mission-summary").disabled = true;
     document.getElementById("mission-input").focus();
   });
   document.getElementById("card-delete").addEventListener("click", () => {
@@ -1667,10 +1841,12 @@ function setupUI() {
 
   // Modal Pengaturan AI
   const aiModal = document.getElementById("ai-settings-modal");
-  document.getElementById("btn-ai-settings").addEventListener("click", () => {
+  const openAISettings = () => {
     populateAISettingsForm();
     aiModal.classList.remove("hidden");
-  });
+  };
+  document.getElementById("btn-ai-settings").addEventListener("click", openAISettings);
+  document.getElementById("ai-provider-badge").addEventListener("click", openAISettings);
   document.getElementById("ai-settings-close").addEventListener("click", () => aiModal.classList.add("hidden"));
   aiModal.addEventListener("click", (e) => {
     if (e.target === aiModal) aiModal.classList.add("hidden");
@@ -1693,9 +1869,11 @@ function setupUI() {
       const msg = await window.HeyriyzAI.testConnection(collectAISettingsFromForm());
       box.classList.add("ok");
       box.textContent = msg;
+      playSound("step");
     } catch (err) {
       box.classList.add("err");
       box.textContent = err?.message || "Tes koneksi gagal.";
+      playSound("error");
     }
   });
   document.getElementById("ai-settings-form").addEventListener("submit", (e) => {
@@ -1703,6 +1881,7 @@ function setupUI() {
     aiSettings = window.HeyriyzAI.saveSettings(collectAISettingsFromForm());
     updateProviderBadge();
     aiModal.classList.add("hidden");
+    playSound("step");
     showToast("Pengaturan AI disimpan (" + window.HeyriyzAI.PROVIDERS[aiSettings.provider].label + ").");
   });
   document.getElementById("btn-clear-key").addEventListener("click", () => {
@@ -1765,11 +1944,15 @@ function setupUI() {
     document.getElementById("emp-shirt").value = "#8b5cf6";
     document.getElementById("emp-hair").value = "#27190f";
     document.getElementById("emp-skin").value = "#f1c27d";
+    document.querySelectorAll(".swatch-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.skin === "#f1c27d");
+    });
     selectEmployee(newEmp.id, false);
+    playSound("recruit");
     showToast(name + (freeSlot ? " masuk ke meja barunya!" : " bergabung sebagai Mobile Agent!"));
   });
 
-  // Export & Reset Tim
+  // Export company.json
   const exportModal = document.getElementById("export-modal");
   document.getElementById("btn-export-json").addEventListener("click", () => {
     const out = {
@@ -1806,30 +1989,91 @@ function setupUI() {
     URL.revokeObjectURL(url);
     showToast("File company.json diunduh.");
   });
+
+  // Backup Penuh & Restore (tanpa API Key)
+  document.getElementById("btn-export-backup").addEventListener("click", () => {
+    const backup = {
+      app: "Heyriyz's Company",
+      version: 5,
+      exportedAt: new Date().toISOString(),
+      prefs: { theme: currentTheme, isNight, showLabels, soundEnabled },
+      company: {
+        companyName: companyData.companyName || "Heyriyz's Company",
+        defaultTheme: currentTheme,
+        employees: runtimes.map((r) => r.data)
+      },
+      history: window.HeyriyzAI.loadHistory()
+    };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "heyriyz-company-backup.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    playSound("step");
+    showToast("Backup penuh diunduh (tanpa API Key).");
+  });
+
+  const fileInput = document.getElementById("import-backup-file");
+  document.getElementById("btn-import-backup").addEventListener("click", () => {
+    if (isMissionRunning) {
+      showToast("Hentikan misi AI dulu sebelum restore file.");
+      return;
+    }
+    fileInput.value = "";
+    fileInput.click();
+  });
+  fileInput.addEventListener("change", async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      const sourceCompany = parsed.company && Array.isArray(parsed.company.employees) ? parsed.company : parsed;
+      const cleanEmps = sanitizeEmployees(sourceCompany.employees);
+      if (!cleanEmps) throw new Error("Format file tidak memiliki daftar karyawan yang valid.");
+
+      if (sourceCompany.companyName) {
+        companyData.companyName = String(sourceCompany.companyName).trim().slice(0, 40);
+        document.getElementById("company-title").textContent = companyData.companyName;
+      }
+      if (parsed.prefs && typeof parsed.prefs === "object") {
+        if (THEMES[parsed.prefs.theme]) currentTheme = parsed.prefs.theme;
+        if (typeof parsed.prefs.isNight === "boolean") isNight = parsed.prefs.isNight;
+        if (typeof parsed.prefs.showLabels === "boolean") showLabels = parsed.prefs.showLabels;
+        if (typeof parsed.prefs.soundEnabled === "boolean") soundEnabled = parsed.prefs.soundEnabled;
+        savePrefs();
+      } else if (THEMES[sourceCompany.defaultTheme]) {
+        currentTheme = sourceCompany.defaultTheme;
+        savePrefs();
+      }
+
+      if (Array.isArray(parsed.history)) {
+        window.HeyriyzAI.saveHistory(parsed.history);
+        renderHistoryList();
+      }
+
+      rebuildEmployees(cleanEmps);
+      saveToStorage();
+      syncToolbarState();
+      applyThemeAndLighting();
+      playSound("done");
+      showToast("Berhasil restore " + cleanEmps.length + " karyawan!");
+    } catch (err) {
+      playSound("error");
+      showToast("Restore gagal: " + (err?.message || "File JSON tidak valid."));
+    }
+  });
+
   document.getElementById("btn-reset-team").addEventListener("click", () => {
     if (isMissionRunning) {
       showToast("Hentikan misi AI dulu sebelum reset tim.");
       return;
     }
     localStorage.removeItem(STORAGE_KEY);
-    const ids = runtimes.map((r) => r.data.id);
-    ids.forEach((id) => {
-      const idx = runtimes.findIndex((r) => r.data.id === id);
-      if (idx === -1) return;
-      const rt = runtimes[idx];
-      if (rt.deskGroup) {
-        rt.deskGroup.traverse((obj) => obj.isMesh && removeFromArray(clickableMeshes, obj));
-        scene.remove(rt.deskGroup);
-        rt.deskMats.forEach((m) => m.key && themeRefs[m.key] && removeFromArray(themeRefs[m.key], m.mat));
-      }
-      rt.char.root.traverse((obj) => obj.isMesh && removeFromArray(clickableMeshes, obj));
-      scene.remove(rt.char.root);
-      runtimes.splice(idx, 1);
-    });
     companyData = JSON.parse(JSON.stringify(repoBaseline));
-    companyData.employees.forEach((emp) => spawnEmployee(emp, false));
-    document.getElementById("desk-card").classList.add("hidden");
-    selectedId = null;
+    document.getElementById("company-title").textContent = companyData.companyName || "Heyriyz's Company";
+    rebuildEmployees(companyData.employees || DEFAULT_COMPANY.employees);
     showToast("Tim dikembalikan ke default repo.");
   });
 
@@ -1876,6 +2120,8 @@ const clockTimer = new THREE.Clock();
 
 function animate() {
   requestAnimationFrame(animate);
+  if (document.hidden) return;
+
   const dt = Math.min(clockTimer.getDelta(), 0.05);
   const t = clockTimer.getElapsedTime();
 
@@ -1916,7 +2162,6 @@ function animate() {
       rt.monitorMat.emissiveIntensity = base + boost + Math.sin(t * (rt.isSpeaking ? 5.5 : 2.2) + idx) * 0.08;
     }
 
-    // Denyut cincin pembicara aktif
     if (rt.char.ring.visible) {
       const rs = rt.isSpeaking ? 1.0 + Math.sin(t * 7) * 0.12 : 1.0;
       rt.char.ring.scale.set(rs, rs, 1);
@@ -1997,16 +2242,21 @@ async function init() {
   } catch (_) {}
 
   companyData = loaded || JSON.parse(JSON.stringify(repoBaseline));
-  currentTheme = THEMES[companyData.defaultTheme] ? companyData.defaultTheme : "cozy";
+  const prefs = loadPrefs();
+  currentTheme = THEMES[prefs.theme]
+    ? prefs.theme
+    : (THEMES[companyData.defaultTheme] ? companyData.defaultTheme : "cozy");
+  if (typeof prefs.isNight === "boolean") isNight = prefs.isNight;
+  if (typeof prefs.showLabels === "boolean") showLabels = prefs.showLabels;
+  if (typeof prefs.soundEnabled === "boolean") soundEnabled = prefs.soundEnabled;
+
   document.getElementById("company-title").textContent = companyData.companyName || "Heyriyz's Company";
-  document.querySelectorAll(".theme-btn").forEach((b) => {
-    b.classList.toggle("active", b.dataset.theme === currentTheme);
-  });
 
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 140);
   camera.position.copy(DEFAULT_CAM_POS);
 
+  const isMobile = window.innerWidth < 720;
   renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -2015,6 +2265,10 @@ async function init() {
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
+  renderer.domElement.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    showToast("Grafis 3D terjeda sementara. Muat ulang jika layar kosong.");
+  });
   document.getElementById("canvas-container").appendChild(renderer.domElement);
 
   controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -2036,7 +2290,8 @@ async function init() {
   sunLight = new THREE.DirectionalLight(0xfff4e0, 1.08);
   sunLight.position.set(14, 22, 12);
   sunLight.castShadow = true;
-  sunLight.shadow.mapSize.set(2048, 2048);
+  const shadowSize = isMobile ? 1024 : 2048;
+  sunLight.shadow.mapSize.set(shadowSize, shadowSize);
   sunLight.shadow.camera.left = -14;
   sunLight.shadow.camera.right = 14;
   sunLight.shadow.camera.top = 14;
@@ -2054,10 +2309,15 @@ async function init() {
   buildRoomStructure();
   (companyData.employees || DEFAULT_COMPANY.employees).forEach((emp) => spawnEmployee(emp, false));
   buildDustMotes();
+  syncToolbarState();
   applyThemeAndLighting();
   updateProviderBadge();
   setupUI();
   setupRaycaster();
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) clockTimer.getDelta();
+  });
 
   window.addEventListener("resize", () => {
     camera.aspect = window.innerWidth / window.innerHeight;
