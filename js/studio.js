@@ -297,10 +297,10 @@ window.HeyriyzStudio = (function () {
     if (activeActor) {
       if (camMode === "closeup") {
         tx = activeActor.baseX;
-        ty = 1.32;
-        cx = activeActor.baseX + Math.sin(t * 0.7) * 0.25;
-        cy = 1.7;
-        cz = 3.15;
+        ty = 1.18;
+        cx = activeActor.baseX + Math.sin(t * 0.7) * 0.2;
+        cy = 1.85;
+        cz = 4.05;
       } else if (camMode === "left") {
         tx = activeActor.baseX;
         cx = activeActor.baseX - 1.7;
@@ -398,13 +398,13 @@ window.HeyriyzStudio = (function () {
 
     // Subtitle utama
     compCtx.save();
-    compCtx.font = "800 29px 'Segoe UI', sans-serif";
+    compCtx.font = "800 25px 'Segoe UI', sans-serif";
     compCtx.textAlign = "center";
     compCtx.textBaseline = "top";
     compCtx.lineWidth = 6;
     compCtx.strokeStyle = "rgba(2, 6, 23, 0.95)";
     compCtx.fillStyle = "#ffffff";
-    drawWrappedText(compCtx, activeShot.text || "", WIDTH / 2, HEIGHT - 220, WIDTH - 70, 38, 4);
+    drawWrappedText(compCtx, activeShot.text || "", WIDTH / 2, HEIGHT - 220, WIDTH - 90, 38, 4);
     compCtx.restore();
 
     // Watermark kecil + Progress bar
