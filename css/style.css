@@ -984,3 +984,47 @@ html, body {
   }
 }
 
+.studio-box {
+  max-width: 780px;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.studio-canvas {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  border: 2px solid var(--hud-border);
+  background: #0b1120;
+  display: block;
+}
+
+.studio-status {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-align: center;
+  margin: 8px 0;
+}
+
+.studio-json {
+  min-height: 290px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 760px) {
+  .studio-grid {
+    grid-template-columns: 1fr;
+  }
+  .studio-canvas {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+}
+
+
