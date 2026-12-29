@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3b82f6" />
   <title>Heyriyz's Company — 3D Voxel Office</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Crect x='7' y='7' width='18' height='18' rx='4' fill='%2338bdf8'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%230f172a'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="light-ui">
@@ -15,7 +17,7 @@
       <h1 id="company-title">Heyriyz's Company</h1>
       <p id="company-subtitle" class="subtitle">Kantor 3D Voxel • 4 Karyawan Aktif</p>
     </div>
-    <span id="ai-provider-badge" class="provider-pill">AI: Simulasi</span>
+    <button id="ai-provider-badge" class="provider-pill" type="button" title="Klik untuk membuka AI Set">AI: Simulasi</button>
   </header>
 
   <nav class="hud hud-toolbar" aria-label="Kontrol Kantor">
@@ -28,6 +30,7 @@
       <button id="btn-daynight" class="tool-btn" type="button">Siang</button>
       <button id="btn-labels" class="tool-btn active" type="button">Label</button>
       <button id="btn-rotate" class="tool-btn" type="button">Putar</button>
+      <button id="btn-sound" class="tool-btn active" type="button" title="Aktifkan/Matikan suara notifikasi">Suara</button>
       <button id="btn-reset" class="tool-btn" type="button">Reset</button>
     </div>
     <div class="btn-group no-border">
@@ -159,6 +162,11 @@
     <div id="roster-list" class="roster-list"></div>
     <div class="drawer-footer">
       <button id="btn-export-json" class="tool-btn accent-btn full" type="button">Export company.json</button>
+      <div class="modal-actions two-col">
+        <button id="btn-export-backup" class="tool-btn" type="button" title="Simpan tim, riwayat &amp; tema (tanpa API Key)">Backup Penuh</button>
+        <button id="btn-import-backup" class="tool-btn" type="button" title="Pulihkan dari file backup atau company.json">Restore File</button>
+      </div>
+      <input id="import-backup-file" type="file" accept="application/json,.json" class="hidden" />
       <button id="btn-reset-team" class="tool-btn full" type="button">Reset ke Default Repo</button>
     </div>
   </aside>
@@ -203,7 +211,7 @@
 
         <label id="ai-model-wrap" class="field span-2 hidden">
           <span>Nama Model (bisa ketik manual)</span>
-          <input id="ai-model" type="text" list="ai-model-list" placeholder="gemini-2.5-flash" />
+          <input id="ai-model" type="text" list="ai-model-list" placeholder="gemini-3.5-flash-lite" />
           <datalist id="ai-model-list"></datalist>
         </label>
 
@@ -213,7 +221,7 @@
         </label>
         <label class="field">
           <span>Jeda Antar Agen (ms)</span>
-          <input id="ai-delay-ms" type="number" min="0" max="6000" step="200" value="1200" />
+          <input id="ai-delay-ms" type="number" min="0" max="10000" step="250" value="2500" />
         </label>
 
         <div id="ai-test-result" class="span-2 test-result hidden"></div>
@@ -260,7 +268,7 @@
         </label>
         <label class="field span-2">
           <span>Divisi</span>
-          <input id="emp-dept" type="text" maxlength="28" placeholder="Contoh: Produk & Kreatif" required />
+          <input id="emp-dept" type="text" maxlength="28" placeholder="Contoh: Produk &amp; Kreatif" required />
         </label>
 
         <label class="field">
