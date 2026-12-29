@@ -1,1 +1,54 @@
-Heyriyz Company
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heyriyz's Company — 3D Voxel Office</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="light-ui">
+  <div id="canvas-container"></div>
+
+  <header class="hud hud-brand">
+    <div class="brand-dot"></div>
+    <div>
+      <h1 id="company-title">Heyriyz's Company</h1>
+      <p class="subtitle">Kantor 3D Voxel • 4 Divisi Modular</p>
+    </div>
+  </header>
+
+  <nav class="hud hud-toolbar" aria-label="Kontrol Kantor">
+    <div class="btn-group">
+      <button class="tool-btn theme-btn active" data-theme="cozy" type="button">Cozy</button>
+      <button class="tool-btn theme-btn" data-theme="cyber" type="button">Cyber</button>
+      <button class="tool-btn theme-btn" data-theme="clean" type="button">Clean</button>
+    </div>
+    <button id="btn-daynight" class="tool-btn" type="button">Siang</button>
+    <button id="btn-labels" class="tool-btn active" type="button">Label</button>
+    <button id="btn-rotate" class="tool-btn" type="button">Putar</button>
+    <button id="btn-reset" class="tool-btn" type="button">Reset</button>
+  </nav>
+
+  <aside id="desk-card" class="hud hud-card hidden">
+    <button id="card-close" class="card-close" type="button" aria-label="Tutup">×</button>
+    <div class="card-header">
+      <span id="card-dot" class="card-dot"></span>
+      <div>
+        <span id="card-role" class="card-role">ROLE</span>
+        <h2 id="card-name">Nama</h2>
+      </div>
+    </div>
+    <p id="card-dept" class="card-dept">Divisi</p>
+    <p id="card-prompt" class="card-prompt"></p>
+    <div class="card-status">Status: Meja siap • Karakter masuk di Tahap 3</div>
+  </aside>
+
+  <div class="hud hud-hint">
+    Drag: Putar • Scroll: Zoom • Klik Kanan: Geser • Klik Meja: Info
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
