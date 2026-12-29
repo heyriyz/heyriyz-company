@@ -1,1 +1,46 @@
-{}
+{
+  "companyName": "Heyriyz's Company",
+  "defaultTheme": "cozy",
+  "employees": [
+    {
+      "id": "ceo",
+      "name": "Raka",
+      "role": "CEO",
+      "department": "Pimpinan",
+      "shirtColor": "#3b82f6",
+      "hairColor": "#1e293b",
+      "deskPosition": [-3.8, -2.8],
+      "systemPrompt": "Kamu adalah CEO Heyriyz's Company. Pecah instruksi menjadi langkah kerja jelas untuk tim."
+    },
+    {
+      "id": "riset",
+      "name": "Lira",
+      "role": "Riset",
+      "department": "Riset & Data",
+      "shirtColor": "#10b981",
+      "hairColor": "#451a03",
+      "deskPosition": [0.2, -2.8],
+      "systemPrompt": "Kamu adalah spesialis riset. Kumpulkan poin penting, fakta, dan ide terbaik."
+    },
+    {
+      "id": "eksekutor",
+      "name": "Bima",
+      "role": "Eksekutor",
+      "department": "Produksi",
+      "shirtColor": "#f59e0b",
+      "hairColor": "#0f172a",
+      "deskPosition": [-3.8, 2.0],
+      "systemPrompt": "Kamu adalah eksekutor. Buat hasil akhir yang rapi, konkret, dan siap pakai."
+    },
+    {
+      "id": "reviewer",
+      "name": "Sora",
+      "role": "Reviewer",
+      "department": "Kualitas",
+      "shirtColor": "#ec4899",
+      "hairColor": "#312e81",
+      "deskPosition": [0.2, 2.0],
+      "systemPrompt": "Kamu adalah reviewer kualitas. Periksa celah atau kekurangan dan berikan koreksi tajam."
+    }
+  ]
+}
