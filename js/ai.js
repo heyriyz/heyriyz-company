@@ -1,6 +1,7 @@
 window.HeyriyzAI = (function () {
   const SETTINGS_KEY = "heyriyz_ai_settings_v1";
   const HISTORY_KEY = "heyriyz_ai_history_v1";
+  const RETRYABLE_STATUSES = [429, 502, 503, 504];
 
   const PROVIDERS = {
     mock: {
@@ -11,7 +12,7 @@ window.HeyriyzAI = (function () {
       defaultEndpoint: "",
       defaultModel: "simulasi-lokal",
       models: [],
-      note: "Langsung berjalan offline di browser tanpa kuota. Cocok untuk menguji alur rapat, jalan karakter, dan balon dialog sebelum memasang API key."
+      note: "Berjalan offline di browser tanpa kuota. Cocok untuk menguji alur rapat, jalan karakter, dan balon dialog sebelum memasang API key."
     },
     gemini: {
       label: "Gemini",
@@ -19,9 +20,9 @@ window.HeyriyzAI = (function () {
       needsKey: true,
       needsEndpoint: false,
       defaultEndpoint: "https://generativelanguage.googleapis.com/v1beta/models",
-      defaultModel: "gemini-2.5-flash",
-      models: ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"],
-      note: "Buat API key gratis di Google AI Studio (aistudio.google.com). Paling mudah untuk GitHub Pages karena umumnya bisa dipanggil langsung dari browser."
+      defaultModel: "gemini-3.5-flash-lite",
+      models: ["gemini-3.5-flash-lite"],
+      note: "Buat API key gratis di Google AI Studio (aistudio.google.com). Paling mudah untuk GitHub Pages karena langsung berjalan dari browser. Nama model bisa diganti manual jika ada pembaruan."
     },
     github: {
       label: "GitHub AI",
@@ -41,7 +42,7 @@ window.HeyriyzAI = (function () {
       defaultEndpoint: "https://api.groq.com/openai/v1/chat/completions",
       defaultModel: "llama-3.3-70b-versatile",
       models: ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "gemma2-9b-it"],
-      note: "Alternatif API gratis yang cepat dan biasanya mendukung panggilan langsung dari browser. Nama model dapat diedit manual jika ada pembaruan."
+      note: "Alternatif API gratis yang cepat dan umumnya ramah browser. Nama model dapat diedit manual jika ada pembaruan."
     },
     custom: {
       label: "Custom",
@@ -59,9 +60,9 @@ window.HeyriyzAI = (function () {
     provider: "mock",
     apiKey: "",
     endpoint: "",
-    model: "gemini-2.5-flash",
+    model: "gemini-3.5-flash-lite",
     maxTokens: 900,
-    delayMs: 1200
+    delayMs: 2500
   };
 
   function escapeHtml(str) {
@@ -138,10 +139,16 @@ window.HeyriyzAI = (function () {
       const raw = localStorage.getItem(SETTINGS_KEY);
       if (!raw) return { ...DEFAULT_SETTINGS };
       const parsed = JSON.parse(raw);
+      const provider = PROVIDERS[parsed.provider] ? parsed.provider : "mock";
+      let model = String(parsed.model || "").trim();
+      if (provider === "gemini" && (!model || model === "gemini-2.5-flash")) {
+        model = PROVIDERS.gemini.defaultModel;
+      }
       return {
         ...DEFAULT_SETTINGS,
         ...parsed,
-        provider: PROVIDERS[parsed.provider] ? parsed.provider : "mock"
+        provider,
+        model: model || PROVIDERS[provider].defaultModel
       };
     } catch (_) {
       return { ...DEFAULT_SETTINGS };
@@ -149,13 +156,14 @@ window.HeyriyzAI = (function () {
   }
 
   function saveSettings(next) {
+    const provider = PROVIDERS[next.provider] ? next.provider : "mock";
     const safe = {
-      provider: PROVIDERS[next.provider] ? next.provider : "mock",
+      provider,
       apiKey: String(next.apiKey || "").trim(),
       endpoint: String(next.endpoint || "").trim(),
-      model: String(next.model || "").trim(),
+      model: String(next.model || "").trim() || PROVIDERS[provider].defaultModel,
       maxTokens: Math.min(2048, Math.max(200, Number(next.maxTokens) || 900)),
-      delayMs: Math.min(6000, Math.max(0, Number(next.delayMs) || 1200))
+      delayMs: Math.min(10000, Math.max(0, Number(next.delayMs) || 0))
     };
     try {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(safe));
@@ -181,7 +189,7 @@ window.HeyriyzAI = (function () {
 
   function saveHistory(list) {
     try {
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 15)));
+      localStorage.setItem(HISTORY_KEY, JSON.stringify((Array.isArray(list) ? list : []).slice(0, 30)));
     } catch (_) {}
   }
 
@@ -222,10 +230,9 @@ window.HeyriyzAI = (function () {
         "- **Prioritas 2:** Terapkan masukan riset dan koreksi kualitas sebelum publikasi.",
         "- **Target Hari Ini:** Draf inti selesai, uji ulang alur utama, lalu evaluasi hasil.",
         "",
-        "*Catatan: Ini hasil Mode Simulasi. Pasang API key Gemini / GitHub Models di tombol AI Set untuk jawaban AI asli.*"
+        "*Catatan: Ini hasil Mode Simulasi. Pasang API key Gemini / Groq di tombol AI Set untuk jawaban AI asli.*"
       ].join("\n");
     }
-
     if (roleLow.includes("ceo") || roleLow.includes("pimpin")) {
       return [
         "Siap tim! Kita pecah misi **" + shortTopic + "** menjadi 3 tahap:",
@@ -278,36 +285,67 @@ window.HeyriyzAI = (function () {
     return base.join("\n");
   }
 
-  function mapHttpError(status, message, provider) {
+  function makeHttpError(status, message, provider) {
+    let text;
     if (status === 401 || status === 403) {
-      return "API Key/Token ditolak (" + status + "). Periksa ulang kunci di menu AI Set." + (provider === "github" ? " Pastikan token GitHub punya izin models:read." : "");
+      text = "API Key/Token ditolak (" + status + "). Periksa ulang kunci di menu AI Set." +
+        (provider === "github" ? " Pastikan token GitHub punya izin models:read." : "");
+    } else if (status === 404) {
+      text = "Model atau endpoint tidak ditemukan (404). Cek ulang nama model di AI Set. Detail: " + message;
+    } else if (status === 429) {
+      text = "Batas kuota gratis tercapai sementara (429). Tunggu 30–60 detik atau naikkan Jeda Antar Agen.";
+    } else if (status === 503) {
+      text = "Server AI sedang sibuk sementara (503). " + message;
+    } else {
+      text = "Error API (" + status + "): " + message;
     }
-    if (status === 404) {
-      return "Model atau endpoint tidak ditemukan (404). Cek ulang nama model di AI Set. Detail: " + message;
-    }
-    if (status === 429) {
-      return "Batas kuota gratis tercapai sementara (429). Tunggu 30–60 detik atau naikkan jeda antar agen.";
-    }
-    return "Error API (" + status + "): " + message;
+    const err = new Error(text);
+    err.status = status;
+    err.isApiError = true;
+    return err;
   }
 
   function wrapNetworkError(err, provider) {
     if (err && err.name === "AbortError") throw err;
-    if (err && err.message && err.message.startsWith("API ") || err.message.startsWith("Batas ") || err.message.startsWith("Model ") || err.message.startsWith("Error API")) {
-      throw err;
-    }
+    if (err && err.isApiError) throw err;
     if (err instanceof TypeError) {
       const hint = provider === "github"
         ? " Kemungkinan diblokir CORS oleh browser atau jaringan offline. Solusi cepat: pakai Gemini/Groq, atau arahkan Endpoint ke proxy lokal."
         : " Periksa koneksi internet, URL endpoint, atau kemungkinan blokir CORS.";
-      throw new Error("Gagal terhubung ke server AI." + hint);
+      const netErr = new Error("Gagal terhubung ke server AI." + hint);
+      netErr.isApiError = true;
+      throw netErr;
     }
     throw err;
   }
 
+  async function withRetry(fn, { maxRetries = 2, signal, onRetry } = {}) {
+    let attempt = 0;
+    while (true) {
+      try {
+        return await fn();
+      } catch (err) {
+        if (err && err.name === "AbortError") throw err;
+        const status = err && err.status;
+        if (!RETRYABLE_STATUSES.includes(status) || attempt >= maxRetries) {
+          throw err;
+        }
+        const baseWait = status === 429 ? 4000 : 2500;
+        const waitMs = baseWait * Math.pow(2, attempt);
+        attempt += 1;
+        if (onRetry) {
+          onRetry({ attempt, maxRetries, status, waitMs });
+        }
+        await sleep(waitMs, signal);
+      }
+    }
+  }
+
   async function callGemini({ settings, systemPrompt, userPrompt, maxTokens, signal }) {
     if (!settings.apiKey) {
-      throw new Error("API Key Gemini belum diisi di menu AI Set.");
+      const e = new Error("API Key Gemini belum diisi di menu AI Set.");
+      e.isApiError = true;
+      throw e;
     }
     const model = settings.model || PROVIDERS.gemini.defaultModel;
     const url =
@@ -336,13 +374,15 @@ window.HeyriyzAI = (function () {
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         const msg = json?.error?.message || res.statusText || "Permintaan gagal";
-        throw new Error(mapHttpError(res.status, msg, "gemini"));
+        throw makeHttpError(res.status, msg, "gemini");
       }
       const parts = json?.candidates?.[0]?.content?.parts || [];
       const text = parts.map((p) => p.text || "").join("").trim();
       if (!text) {
         const reason = json?.candidates?.[0]?.finishReason || "tanpa teks";
-        throw new Error("Gemini mengembalikan respons kosong (" + reason + ").");
+        const e = new Error("Gemini mengembalikan respons kosong (" + reason + ").");
+        e.isApiError = true;
+        throw e;
       }
       return text;
     } catch (err) {
@@ -353,18 +393,20 @@ window.HeyriyzAI = (function () {
   async function callOpenAICompat({ settings, systemPrompt, userPrompt, maxTokens, signal }) {
     const pInfo = PROVIDERS[settings.provider] || PROVIDERS.custom;
     if (pInfo.needsKey && !settings.apiKey) {
-      throw new Error("API Key/Token untuk " + pInfo.fullLabel + " belum diisi di menu AI Set.");
+      const e = new Error("API Key/Token untuk " + pInfo.fullLabel + " belum diisi di menu AI Set.");
+      e.isApiError = true;
+      throw e;
     }
     const endpoint = settings.endpoint || pInfo.defaultEndpoint;
     if (!endpoint) {
-      throw new Error("URL Endpoint belum diisi di menu AI Set.");
+      const e = new Error("URL Endpoint belum diisi di menu AI Set.");
+      e.isApiError = true;
+      throw e;
     }
     const model = settings.model || pInfo.defaultModel;
 
     const headers = { "Content-Type": "application/json" };
-    if (settings.apiKey) {
-      headers.Authorization = "Bearer " + settings.apiKey;
-    }
+    if (settings.apiKey) headers.Authorization = "Bearer " + settings.apiKey;
 
     const payload = {
       model,
@@ -386,12 +428,14 @@ window.HeyriyzAI = (function () {
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         const msg = json?.error?.message || json?.message || res.statusText || "Permintaan gagal";
-        throw new Error(mapHttpError(res.status, msg, settings.provider));
+        throw makeHttpError(res.status, msg, settings.provider);
       }
       const content = json?.choices?.[0]?.message?.content;
       const text = typeof content === "string" ? content.trim() : "";
       if (!text) {
-        throw new Error("Server AI mengembalikan respons kosong.");
+        const e = new Error("Server AI mengembalikan respons kosong.");
+        e.isApiError = true;
+        throw e;
       }
       return text;
     } catch (err) {
@@ -399,11 +443,11 @@ window.HeyriyzAI = (function () {
     }
   }
 
-  async function invokeProvider({ settings, systemPrompt, userPrompt, maxTokens, signal }) {
-    if (settings.provider === "gemini") {
-      return callGemini({ settings, systemPrompt, userPrompt, maxTokens, signal });
+  async function invokeProvider(params) {
+    if (params.settings.provider === "gemini") {
+      return callGemini(params);
     }
-    return callOpenAICompat({ settings, systemPrompt, userPrompt, maxTokens, signal });
+    return callOpenAICompat(params);
   }
 
   async function testConnection(settings, signal) {
@@ -411,13 +455,16 @@ window.HeyriyzAI = (function () {
       await sleep(300, signal);
       return "Mode Simulasi aktif dan siap dipakai tanpa API Key.";
     }
-    const out = await invokeProvider({
-      settings,
-      systemPrompt: "Balas sangat singkat hanya untuk uji koneksi.",
-      userPrompt: "Balas tepat dengan: Koneksi OK",
-      maxTokens: 64,
-      signal
-    });
+    const out = await withRetry(
+      () => invokeProvider({
+        settings,
+        systemPrompt: "Balas sangat singkat hanya untuk uji koneksi.",
+        userPrompt: "Balas tepat dengan: Koneksi OK",
+        maxTokens: 64,
+        signal
+      }),
+      { maxRetries: 1, signal }
+    );
     return "Berhasil terhubung! Balasan: " + out.slice(0, 60);
   }
 
@@ -468,7 +515,8 @@ window.HeyriyzAI = (function () {
     settings,
     signal,
     onStepStart,
-    onStepDone
+    onStepDone,
+    onRetry
   }) {
     let queue = [];
     if (mode === "single") {
@@ -493,7 +541,9 @@ window.HeyriyzAI = (function () {
       const emp = task.employee;
       const stepLabel = task.isFinalSummary ? "Keputusan Final" : emp.role;
 
-      if (onStepStart) onStepStart({ index: i, total, employee: emp, isFinalSummary: task.isFinalSummary, stepLabel });
+      if (onStepStart) {
+        onStepStart({ index: i, total, employee: emp, isFinalSummary: task.isFinalSummary, stepLabel });
+      }
 
       let content = "";
       if (settings.provider === "mock") {
@@ -513,13 +563,22 @@ window.HeyriyzAI = (function () {
           contextEntries: completed,
           isFinalSummary: task.isFinalSummary
         });
-        content = await invokeProvider({
-          settings,
-          systemPrompt,
-          userPrompt,
-          maxTokens: depth === "detail" ? Math.max(settings.maxTokens, 1000) : Math.min(settings.maxTokens, 750),
-          signal
-        });
+        content = await withRetry(
+          () => invokeProvider({
+            settings,
+            systemPrompt,
+            userPrompt,
+            maxTokens: depth === "detail" ? Math.max(settings.maxTokens, 1000) : Math.min(settings.maxTokens, 750),
+            signal
+          }),
+          {
+            maxRetries: 2,
+            signal,
+            onRetry(info) {
+              if (onRetry) onRetry({ index: i, total, employee: emp, stepLabel, ...info });
+            }
+          }
+        );
       }
 
       const stepRecord = {
