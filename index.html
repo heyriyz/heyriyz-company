@@ -15,6 +15,7 @@
       <h1 id="company-title">Heyriyz's Company</h1>
       <p id="company-subtitle" class="subtitle">Kantor 3D Voxel • 4 Karyawan Aktif</p>
     </div>
+    <span id="ai-provider-badge" class="provider-pill">AI: Simulasi</span>
   </header>
 
   <nav class="hud hud-toolbar" aria-label="Kontrol Kantor">
@@ -32,9 +33,98 @@
     <div class="btn-group no-border">
       <button id="btn-meeting" class="tool-btn" type="button">Rapat</button>
       <button id="btn-roster" class="tool-btn" type="button">Tim</button>
-      <button id="btn-recruit" class="tool-btn accent-btn" type="button">+ Rekrut</button>
+      <button id="btn-mission" class="tool-btn accent-btn" type="button">Misi AI</button>
+      <button id="btn-ai-settings" class="tool-btn" type="button">AI Set</button>
+      <button id="btn-recruit" class="tool-btn" type="button">+ Rekrut</button>
     </div>
   </nav>
+
+  <!-- Panel Misi & Diskusi Multi-Agent -->
+  <aside id="mission-drawer" class="hud hud-mission hidden">
+    <div class="drawer-head">
+      <div>
+        <h2>Ruang Misi AI</h2>
+        <p class="subtitle">Kirim perintah &amp; pantau tim berdiskusi langsung</p>
+      </div>
+      <button id="mission-close" class="card-close static" type="button" aria-label="Tutup">×</button>
+    </div>
+
+    <div class="tab-bar">
+      <button id="tab-live" class="tab-btn active" type="button">Diskusi Aktif</button>
+      <button id="tab-history" class="tab-btn" type="button">Riwayat</button>
+    </div>
+
+    <div id="mission-live-panel" class="mission-panel-body">
+      <form id="mission-form" class="mission-form">
+        <label class="field">
+          <span>Instruksi / Misi</span>
+          <textarea id="mission-input" rows="2" placeholder="Contoh: Buatkan strategi konten 7 hari untuk produk aksesoris remaja" required></textarea>
+        </label>
+
+        <div class="mission-opts">
+          <label class="field">
+            <span>Alur Kerja</span>
+            <select id="mission-mode">
+              <option value="pipeline">Estafet Tim (Pipeline)</option>
+              <option value="meeting">Rapat Meja Bundar</option>
+              <option value="single">Tugas 1 Karyawan</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Gaya Jawaban</span>
+            <select id="mission-depth">
+              <option value="ringkas">Ringkas (Hemat Kuota)</option>
+              <option value="detail">Detail &amp; Lengkap</option>
+            </select>
+          </label>
+        </div>
+
+        <label id="mission-target-wrap" class="field hidden">
+          <span>Pilih Karyawan</span>
+          <select id="mission-target"></select>
+        </label>
+
+        <div class="check-row">
+          <label class="check-label">
+            <input id="mission-summary" type="checkbox" checked />
+            <span>Rangkuman final CEO</span>
+          </label>
+          <label class="check-label">
+            <input id="mission-follow" type="checkbox" checked />
+            <span>Ikuti pembicara</span>
+          </label>
+        </div>
+
+        <div class="modal-actions two-col">
+          <button id="btn-run-mission" type="submit" class="tool-btn accent-btn">Jalankan Tim</button>
+          <button id="btn-stop-mission" type="button" class="tool-btn danger-btn" disabled>Hentikan</button>
+        </div>
+      </form>
+
+      <div id="mission-progress-wrap" class="progress-wrap hidden">
+        <div class="progress-track">
+          <div id="mission-progress-bar" class="progress-fill"></div>
+        </div>
+        <p id="mission-progress-text" class="progress-text">Menyiapkan tim...</p>
+      </div>
+
+      <div id="mission-error-box" class="error-box hidden"></div>
+
+      <div id="mission-feed" class="mission-feed">
+        <div class="feed-empty">Belum ada misi berjalan. Ketik perintah di atas lalu klik <strong>Jalankan Tim</strong>.</div>
+      </div>
+
+      <div id="mission-actions-row" class="modal-actions two-col hidden">
+        <button id="btn-copy-mission" class="tool-btn" type="button">Salin Hasil</button>
+        <button id="btn-download-mission" class="tool-btn" type="button">Unduh .md</button>
+      </div>
+    </div>
+
+    <div id="mission-history-panel" class="mission-panel-body hidden">
+      <div id="mission-history-list" class="history-list"></div>
+      <button id="btn-clear-history" class="danger-link" type="button">Hapus Semua Riwayat</button>
+    </div>
+  </aside>
 
   <aside id="desk-card" class="hud hud-card hidden">
     <button id="card-close" class="card-close" type="button" aria-label="Tutup">×</button>
@@ -54,6 +144,7 @@
       <button class="mini-btn act-btn" data-action="meeting" type="button">Rapat</button>
       <button class="mini-btn act-btn" data-action="wave" type="button">Sapa</button>
     </div>
+    <button id="card-assign-ai" class="tool-btn accent-btn full card-ai-btn" type="button">Beri Tugas AI</button>
     <button id="card-delete" class="danger-link" type="button">Berhentikan Karyawan</button>
   </aside>
 
@@ -72,6 +163,73 @@
     </div>
   </aside>
 
+  <!-- Modal Pengaturan Provider AI -->
+  <div id="ai-settings-modal" class="modal-backdrop hidden">
+    <div class="hud modal-box">
+      <div class="drawer-head">
+        <div>
+          <h2>Pengaturan Otak AI</h2>
+          <p class="subtitle">API Key disimpan lokal di browser, tidak dikirim ke GitHub</p>
+        </div>
+        <button id="ai-settings-close" class="card-close static" type="button" aria-label="Tutup">×</button>
+      </div>
+
+      <form id="ai-settings-form" class="form-grid">
+        <label class="field span-2">
+          <span>Provider AI</span>
+          <select id="ai-provider">
+            <option value="mock">Mode Simulasi (Gratis • Tanpa Key)</option>
+            <option value="gemini">Google Gemini API (Free Tier • Ramah Browser)</option>
+            <option value="github">GitHub Models (Token models:read)</option>
+            <option value="groq">Groq API (Free Tier • Cepat)</option>
+            <option value="custom">Custom OpenAI-Compatible (Proxy / Ollama)</option>
+          </select>
+        </label>
+
+        <div id="ai-provider-note" class="span-2 info-banner"></div>
+
+        <label id="ai-endpoint-wrap" class="field span-2 hidden">
+          <span>URL Endpoint</span>
+          <input id="ai-endpoint" type="text" placeholder="https://..." />
+        </label>
+
+        <label id="ai-key-wrap" class="field span-2 hidden">
+          <span>API Key / Personal Access Token</span>
+          <div class="input-with-btn">
+            <input id="ai-api-key" type="password" autocomplete="off" placeholder="Tempel key di sini..." />
+            <button id="btn-toggle-key" type="button" class="mini-btn">Lihat</button>
+          </div>
+        </label>
+
+        <label id="ai-model-wrap" class="field span-2 hidden">
+          <span>Nama Model (bisa ketik manual)</span>
+          <input id="ai-model" type="text" list="ai-model-list" placeholder="gemini-2.5-flash" />
+          <datalist id="ai-model-list"></datalist>
+        </label>
+
+        <label class="field">
+          <span>Maks Token / Agen</span>
+          <input id="ai-max-tokens" type="number" min="200" max="2048" step="50" value="900" />
+        </label>
+        <label class="field">
+          <span>Jeda Antar Agen (ms)</span>
+          <input id="ai-delay-ms" type="number" min="0" max="6000" step="200" value="1200" />
+        </label>
+
+        <div id="ai-test-result" class="span-2 test-result hidden"></div>
+
+        <div class="span-2 modal-actions two-col">
+          <button id="btn-test-ai" type="button" class="tool-btn">Tes Koneksi</button>
+          <button type="submit" class="tool-btn accent-btn">Simpan Pengaturan</button>
+        </div>
+        <div class="span-2">
+          <button id="btn-clear-key" type="button" class="danger-link">Hapus API Key Tersimpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Rekrut Karyawan -->
   <div id="recruit-modal" class="modal-backdrop hidden">
     <div class="hud modal-box">
       <div class="drawer-head">
@@ -157,12 +315,13 @@
     </div>
   </div>
 
+  <!-- Modal Export JSON -->
   <div id="export-modal" class="modal-backdrop hidden">
     <div class="hud modal-box">
       <div class="drawer-head">
         <div>
           <h2>Export data/company.json</h2>
-          <p class="subtitle">Tempel ke GitHub agar daftar tim tersimpan permanen</p>
+          <p class="subtitle">API Key tidak ikut diekspor • Aman ditempel ke GitHub</p>
         </div>
         <button id="export-close" class="card-close static" type="button" aria-label="Tutup">×</button>
       </div>
@@ -177,12 +336,12 @@
   <div id="toast" class="hud toast hidden"></div>
 
   <div class="hud hud-hint">
-    Drag: Putar • Scroll: Zoom • Klik Karyawan/Meja: Info &amp; Perintah
+    Drag: Putar • Scroll: Zoom • Klik Karyawan: Info &amp; Tugas AI
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="js/ai.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
- 
