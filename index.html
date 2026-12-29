@@ -13,7 +13,7 @@
     <div class="brand-dot"></div>
     <div>
       <h1 id="company-title">Heyriyz's Company</h1>
-      <p class="subtitle">Kantor 3D Voxel • 4 Divisi Modular</p>
+      <p id="company-subtitle" class="subtitle">Kantor 3D Voxel • 4 Karyawan Aktif</p>
     </div>
   </header>
 
@@ -23,10 +23,17 @@
       <button class="tool-btn theme-btn" data-theme="cyber" type="button">Cyber</button>
       <button class="tool-btn theme-btn" data-theme="clean" type="button">Clean</button>
     </div>
-    <button id="btn-daynight" class="tool-btn" type="button">Siang</button>
-    <button id="btn-labels" class="tool-btn active" type="button">Label</button>
-    <button id="btn-rotate" class="tool-btn" type="button">Putar</button>
-    <button id="btn-reset" class="tool-btn" type="button">Reset</button>
+    <div class="btn-group">
+      <button id="btn-daynight" class="tool-btn" type="button">Siang</button>
+      <button id="btn-labels" class="tool-btn active" type="button">Label</button>
+      <button id="btn-rotate" class="tool-btn" type="button">Putar</button>
+      <button id="btn-reset" class="tool-btn" type="button">Reset</button>
+    </div>
+    <div class="btn-group no-border">
+      <button id="btn-meeting" class="tool-btn" type="button">Rapat</button>
+      <button id="btn-roster" class="tool-btn" type="button">Tim</button>
+      <button id="btn-recruit" class="tool-btn accent-btn" type="button">+ Rekrut</button>
+    </div>
   </nav>
 
   <aside id="desk-card" class="hud hud-card hidden">
@@ -39,12 +46,138 @@
       </div>
     </div>
     <p id="card-dept" class="card-dept">Divisi</p>
+    <div id="card-status" class="card-status">Status: Mengetik</div>
     <p id="card-prompt" class="card-prompt"></p>
-    <div class="card-status">Status: Meja siap • Karakter masuk di Tahap 3</div>
+    <div class="card-actions">
+      <button class="mini-btn act-btn" data-action="work" type="button">Kerja</button>
+      <button class="mini-btn act-btn" data-action="coffee" type="button">Ngopi</button>
+      <button class="mini-btn act-btn" data-action="meeting" type="button">Rapat</button>
+      <button class="mini-btn act-btn" data-action="wave" type="button">Sapa</button>
+    </div>
+    <button id="card-delete" class="danger-link" type="button">Berhentikan Karyawan</button>
   </aside>
 
+  <aside id="roster-drawer" class="hud hud-drawer hidden">
+    <div class="drawer-head">
+      <div>
+        <h2>Daftar Tim</h2>
+        <p class="subtitle">Klik nama untuk fokus kamera</p>
+      </div>
+      <button id="roster-close" class="card-close static" type="button" aria-label="Tutup">×</button>
+    </div>
+    <div id="roster-list" class="roster-list"></div>
+    <div class="drawer-footer">
+      <button id="btn-export-json" class="tool-btn accent-btn full" type="button">Export company.json</button>
+      <button id="btn-reset-team" class="tool-btn full" type="button">Reset ke Default Repo</button>
+    </div>
+  </aside>
+
+  <div id="recruit-modal" class="modal-backdrop hidden">
+    <div class="hud modal-box">
+      <div class="drawer-head">
+        <div>
+          <h2>Rekrut Karyawan Baru</h2>
+          <p class="subtitle">Otomatis masuk lewat pintu &amp; dapat meja kosong</p>
+        </div>
+        <button id="recruit-close" class="card-close static" type="button" aria-label="Tutup">×</button>
+      </div>
+
+      <div class="preset-row">
+        <span class="field-label">Preset Cepat:</span>
+        <button type="button" class="preset-chip" data-preset="dev">Programmer</button>
+        <button type="button" class="preset-chip" data-preset="design">Desainer</button>
+        <button type="button" class="preset-chip" data-preset="copy">Copywriter</button>
+        <button type="button" class="preset-chip" data-preset="finance">Keuangan</button>
+        <button type="button" class="preset-chip" data-preset="qa">QA / Tester</button>
+      </div>
+
+      <form id="recruit-form" class="form-grid">
+        <label class="field">
+          <span>Nama</span>
+          <input id="emp-name" type="text" maxlength="16" placeholder="Contoh: Nadia" required />
+        </label>
+        <label class="field">
+          <span>Peran / Jabatan</span>
+          <input id="emp-role" type="text" maxlength="20" placeholder="Contoh: Desainer UI" required />
+        </label>
+        <label class="field span-2">
+          <span>Divisi</span>
+          <input id="emp-dept" type="text" maxlength="28" placeholder="Contoh: Produk & Kreatif" required />
+        </label>
+
+        <label class="field">
+          <span>Warna Baju</span>
+          <input id="emp-shirt" type="color" value="#8b5cf6" />
+        </label>
+        <label class="field">
+          <span>Warna Rambut</span>
+          <input id="emp-hair" type="color" value="#27190f" />
+        </label>
+
+        <label class="field">
+          <span>Gaya Rambut</span>
+          <select id="emp-hairstyle">
+            <option value="short">Pendek Rapi</option>
+            <option value="bob">Bob / Panjang</option>
+            <option value="spiky">Spiky</option>
+            <option value="bun">Cepol</option>
+            <option value="cap">Topi Studio</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Aksesori</span>
+          <select id="emp-acc">
+            <option value="badge">ID Badge</option>
+            <option value="glasses">Kacamata</option>
+            <option value="headset">Headset</option>
+            <option value="tie">Dasi Formal</option>
+          </select>
+        </label>
+
+        <div class="field span-2">
+          <span>Warna Kulit</span>
+          <div class="swatch-row">
+            <button type="button" class="swatch-btn" data-skin="#ffdbac" style="background:#ffdbac" aria-label="Kulit terang"></button>
+            <button type="button" class="swatch-btn active" data-skin="#f1c27d" style="background:#f1c27d" aria-label="Kulit kuning langsat"></button>
+            <button type="button" class="swatch-btn" data-skin="#e0ac69" style="background:#e0ac69" aria-label="Kulit sawo matang"></button>
+            <button type="button" class="swatch-btn" data-skin="#c68642" style="background:#c68642" aria-label="Kulit gelap hangat"></button>
+          </div>
+          <input id="emp-skin" type="hidden" value="#f1c27d" />
+        </div>
+
+        <label class="field span-2">
+          <span>Instruksi AI (System Prompt)</span>
+          <textarea id="emp-prompt" rows="3" placeholder="Jelaskan tugas khusus karyawan AI ini..." required></textarea>
+        </label>
+
+        <div class="span-2 modal-actions">
+          <button type="submit" class="tool-btn accent-btn full">Rekrut &amp; Masuk Kantor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="export-modal" class="modal-backdrop hidden">
+    <div class="hud modal-box">
+      <div class="drawer-head">
+        <div>
+          <h2>Export data/company.json</h2>
+          <p class="subtitle">Tempel ke GitHub agar daftar tim tersimpan permanen</p>
+        </div>
+        <button id="export-close" class="card-close static" type="button" aria-label="Tutup">×</button>
+      </div>
+      <textarea id="export-textarea" class="code-area" rows="12" readonly></textarea>
+      <div class="modal-actions two-col">
+        <button id="btn-copy-json" class="tool-btn accent-btn" type="button">Salin JSON</button>
+        <button id="btn-download-json" class="tool-btn" type="button">Unduh File</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hud toast hidden"></div>
+
   <div class="hud hud-hint">
-    Drag: Putar • Scroll: Zoom • Klik Kanan: Geser • Klik Meja: Info
+    Drag: Putar • Scroll: Zoom • Klik Karyawan/Meja: Info &amp; Perintah
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
