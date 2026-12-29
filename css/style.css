@@ -10,8 +10,8 @@
   --hud-text: #2a211b;
   --hud-muted: #6f5d4f;
   --btn-bg: rgba(255, 255, 255, 0.68);
-  --input-bg: rgba(255, 255, 255, 0.86);
-  --card-inner: rgba(255, 255, 255, 0.62);
+  --input-bg: rgba(255, 255, 255, 0.88);
+  --card-inner: rgba(255, 255, 255, 0.64);
   --accent: #3b82f6;
   --danger: #dc2626;
   --success: #059669;
@@ -24,8 +24,8 @@ body.dark-ui {
   --hud-text: #f1f5f9;
   --hud-muted: #94a3b8;
   --btn-bg: rgba(30, 41, 59, 0.74);
-  --input-bg: rgba(15, 23, 42, 0.78);
-  --card-inner: rgba(30, 41, 59, 0.64);
+  --input-bg: rgba(15, 23, 42, 0.8);
+  --card-inner: rgba(30, 41, 59, 0.66);
   --accent: #38bdf8;
   --danger: #f87171;
   --success: #34d399;
@@ -46,10 +46,6 @@ html, body {
   inset: 0;
   width: 100vw;
   height: 100vh;
-}
-
-.hidden {
-  display: none;
 }
 
 .hud {
@@ -101,8 +97,13 @@ html, body {
   border-radius: 99px;
   background: rgba(59, 130, 246, 0.14);
   color: var(--accent);
-  border: 1px solid rgba(59, 130, 246, 0.26);
+  border: 1px solid rgba(59, 130, 246, 0.28);
   white-space: nowrap;
+  cursor: pointer;
+}
+
+.provider-pill:hover {
+  background: rgba(59, 130, 246, 0.24);
 }
 
 .hud-toolbar {
@@ -178,16 +179,6 @@ html, body {
   z-index: 14;
 }
 
-.hud-card.hidden,
-.hud-drawer.hidden,
-.hud-mission.hidden,
-.toast.hidden {
-  display: block;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(10px);
-}
-
 .card-close {
   position: absolute;
   top: 10px;
@@ -198,6 +189,7 @@ html, body {
   font-size: 22px;
   line-height: 1;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .card-close.static {
@@ -258,7 +250,7 @@ html, body {
 
 .card-actions {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 5px;
   margin-bottom: 8px;
 }
@@ -273,9 +265,10 @@ html, body {
   color: var(--hud-text);
   font-size: 11px;
   font-weight: 600;
-  padding: 6px 7px;
+  padding: 6px 8px;
   border-radius: 8px;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .mini-btn:hover {
@@ -301,7 +294,7 @@ html, body {
 .hud-drawer {
   top: 76px;
   right: 16px;
-  width: 300px;
+  width: 304px;
   max-width: calc(100vw - 32px);
   max-height: calc(100vh - 104px);
   display: flex;
@@ -311,11 +304,10 @@ html, body {
   z-index: 15;
 }
 
-/* Drawer Ruang Misi AI */
 .hud-mission {
   top: 76px;
   left: 16px;
-  width: 380px;
+  width: 392px;
   max-width: calc(100vw - 32px);
   max-height: calc(100vh - 96px);
   display: flex;
@@ -323,11 +315,12 @@ html, body {
   padding: 14px;
   border-radius: 16px;
   z-index: 16;
+  overflow: hidden;
 }
 
 .tab-bar {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 4px;
   padding: 3px;
   background: var(--card-inner);
@@ -356,29 +349,29 @@ html, body {
   flex-direction: column;
   gap: 9px;
   min-height: 0;
+  min-width: 0;
   flex: 1;
-  overflow: hidden;
-}
-
-.mission-panel-body.hidden {
-  display: none;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .mission-form {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .mission-opts {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px;
 }
 
 .check-row {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
@@ -391,6 +384,7 @@ html, body {
   font-weight: 600;
   color: var(--hud-muted);
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .progress-wrap {
@@ -418,6 +412,7 @@ html, body {
   font-size: 11px;
   font-weight: 600;
   color: var(--accent);
+  line-height: 1.35;
 }
 
 .error-box {
@@ -429,11 +424,12 @@ html, body {
   border: 1px solid rgba(220, 38, 38, 0.35);
   color: var(--danger);
   user-select: text;
+  word-break: break-word;
 }
 
 .mission-feed {
   flex: 1;
-  min-height: 120px;
+  min-height: 110px;
   max-height: 44vh;
   overflow-y: auto;
   display: flex;
@@ -463,8 +459,7 @@ html, body {
 }
 
 .msg-card.final {
-  border-width: 1px 1px 1px 4px;
-  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.16);
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.18);
 }
 
 .msg-head {
@@ -496,19 +491,9 @@ html, body {
   word-break: break-word;
 }
 
-.md-h {
-  font-weight: 700;
-  margin-top: 4px;
-}
-
-.md-li {
-  padding-left: 6px;
-}
-
-.md-gap {
-  height: 6px;
-}
-
+.md-h { font-weight: 700; margin-top: 4px; }
+.md-li { padding-left: 6px; }
+.md-gap { height: 6px; }
 .md-inline {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
@@ -516,11 +501,10 @@ html, body {
   padding: 1px 4px;
   border-radius: 4px;
 }
-
 .md-pre {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
-  background: rgba(15, 23, 42, 0.9);
+  background: rgba(15, 23, 42, 0.92);
   color: #e2e8f0;
   padding: 8px 10px;
   border-radius: 8px;
@@ -637,16 +621,12 @@ html, body {
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: rgba(9, 13, 24, 0.5);
+  background: rgba(9, 13, 24, 0.52);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
-}
-
-.modal-backdrop.hidden {
-  display: none;
 }
 
 .modal-box {
@@ -655,6 +635,7 @@ html, body {
   max-width: 470px;
   max-height: 92vh;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 18px;
   border-radius: 18px;
 }
@@ -667,6 +648,7 @@ html, body {
   background: rgba(59, 130, 246, 0.1);
   border: 1px solid rgba(59, 130, 246, 0.25);
   color: var(--hud-text);
+  min-width: 0;
 }
 
 .test-result {
@@ -677,6 +659,8 @@ html, body {
   background: var(--card-inner);
   border: 1px solid var(--hud-border);
   user-select: text;
+  word-break: break-word;
+  min-width: 0;
 }
 
 .test-result.ok {
@@ -692,6 +676,16 @@ html, body {
 .input-with-btn {
   display: flex;
   gap: 6px;
+  min-width: 0;
+}
+
+.input-with-btn input {
+  flex: 1;
+  min-width: 0;
+}
+
+.input-with-btn .mini-btn {
+  flex-shrink: 0;
 }
 
 .preset-row {
@@ -727,8 +721,13 @@ html, body {
 
 .form-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
+}
+
+.span-2 {
+  grid-column: span 2;
+  min-width: 0;
 }
 
 .field {
@@ -738,10 +737,7 @@ html, body {
   font-size: 11px;
   font-weight: 600;
   color: var(--hud-muted);
-}
-
-.field.span-2 {
-  grid-column: span 2;
+  min-width: 0;
 }
 
 .field input[type="text"],
@@ -751,6 +747,7 @@ html, body {
 .field textarea,
 .code-area {
   width: 100%;
+  min-width: 0;
   border: 1px solid var(--hud-border);
   background: var(--input-bg);
   color: var(--hud-text);
@@ -803,8 +800,29 @@ html, body {
 
 .modal-actions.two-col {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px;
+}
+
+/* Aturan hidden ditempatkan di akhir agar selalu menang atas flex/grid */
+.hidden,
+.field.hidden,
+.modal-actions.hidden,
+.progress-wrap.hidden,
+.error-box.hidden,
+.test-result.hidden,
+.mission-panel-body.hidden,
+.modal-backdrop.hidden {
+  display: none;
+}
+
+.hud-card.hidden,
+.hud-drawer.hidden,
+.hud-mission.hidden {
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
 }
 
 .toast {
@@ -815,11 +833,16 @@ html, body {
   border-radius: 99px;
   font-size: 12px;
   font-weight: 600;
-  z-index: 30;
+  z-index: 60;
   pointer-events: none;
+  max-width: calc(100vw - 24px);
+  text-align: center;
 }
 
 .toast.hidden {
+  display: block;
+  opacity: 0;
+  pointer-events: none;
   transform: translate(-50%, 10px);
 }
 
@@ -833,7 +856,7 @@ html, body {
   z-index: 5;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1220px) {
   .hud-toolbar {
     top: 68px;
     left: 16px;
@@ -843,7 +866,7 @@ html, body {
   }
   .hud-mission,
   .hud-drawer {
-    top: 124px;
+    top: 126px;
     max-height: calc(100vh - 144px);
   }
 }
@@ -859,7 +882,8 @@ html, body {
     font-size: 13px;
   }
   .provider-pill {
-    display: none;
+    font-size: 9.5px;
+    padding: 3px 7px;
   }
   .hud-toolbar {
     top: auto;
@@ -868,6 +892,11 @@ html, body {
     right: 10px;
     flex-wrap: nowrap;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .hud-toolbar::-webkit-scrollbar {
+    display: none;
   }
   .btn-group {
     flex-shrink: 0;
@@ -896,30 +925,3 @@ html, body {
     bottom: 72px;
   }
 }
-
-.span-2 {
-  grid-column: span 2;
-  min-width: 0;
-}
-
-.field {
-  min-width: 0;
-}
-
-.field.hidden,
-.modal-actions.hidden,
-.progress-wrap.hidden,
-.error-box.hidden,
-.test-result.hidden {
-  display: none;
-}
-
-.input-with-btn input {
-  flex: 1;
-  min-width: 0;
-}
-
-.input-with-btn .mini-btn {
-  flex-shrink: 0;
-}
-
