@@ -59,16 +59,9 @@ const DEFAULT_COMPANY = {
   ]
 };
 
-// 8 slot meja fisik di dalam kantor tanpa bertabrakan
 const DESK_SLOTS = [
-  [-3.8, -2.8],
-  [0.2, -2.8],
-  [-3.8, 2.0],
-  [0.2, 2.0],
-  [4.85, -3.55],
-  [-3.8, 4.85],
-  [0.2, 4.85],
-  [4.85, 4.85]
+  [-3.8, -2.8], [0.2, -2.8], [-3.8, 2.0], [0.2, 2.0],
+  [4.85, -3.55], [-3.8, 4.85], [0.2, 4.85], [4.85, 4.85]
 ];
 
 const MEETING_SPOTS = [
@@ -84,43 +77,28 @@ const MEETING_SPOTS = [
 
 const ROLE_PRESETS = {
   dev: {
-    role: "Programmer",
-    department: "Teknologi & Kode",
-    shirtColor: "#06b6d4",
-    hairStyle: "short",
-    accessory: "headset",
+    role: "Programmer", department: "Teknologi & Kode", shirtColor: "#06b6d4",
+    hairStyle: "short", accessory: "headset",
     prompt: "Kamu adalah Programmer andal. Tulis kode bersih, efisien, dan bebas bug sesuai kebutuhan tim."
   },
   design: {
-    role: "Desainer UI",
-    department: "Produk & Kreatif",
-    shirtColor: "#a855f7",
-    hairStyle: "bob",
-    accessory: "glasses",
+    role: "Desainer UI", department: "Produk & Kreatif", shirtColor: "#a855f7",
+    hairStyle: "bob", accessory: "glasses",
     prompt: "Kamu adalah Desainer UI/UX. Berikan saran tata letak, warna, tipografi, dan alur pengguna yang nyaman."
   },
   copy: {
-    role: "Copywriter",
-    department: "Konten & Marketing",
-    shirtColor: "#f43f5e",
-    hairStyle: "bun",
-    accessory: "badge",
+    role: "Copywriter", department: "Konten & Marketing", shirtColor: "#f43f5e",
+    hairStyle: "bun", accessory: "badge",
     prompt: "Kamu adalah Copywriter kreatif. Tulis headline memikat, caption singkat, dan narasi persuasif."
   },
   finance: {
-    role: "Keuangan",
-    department: "Operasional & Finansial",
-    shirtColor: "#16a34a",
-    hairStyle: "short",
-    accessory: "tie",
+    role: "Keuangan", department: "Operasional & Finansial", shirtColor: "#16a34a",
+    hairStyle: "short", accessory: "tie",
     prompt: "Kamu adalah analis keuangan. Hitung estimasi biaya, efisiensi anggaran, dan proyeksi sederhana."
   },
   qa: {
-    role: "QA / Tester",
-    department: "Kualitas",
-    shirtColor: "#eab308",
-    hairStyle: "cap",
-    accessory: "glasses",
+    role: "QA / Tester", department: "Kualitas", shirtColor: "#eab308",
+    hairStyle: "cap", accessory: "glasses",
     prompt: "Kamu adalah QA Tester teliti. Uji skenario tepi, temukan error tersembunyi, dan buat daftar perbaikan."
   }
 };
@@ -140,83 +118,37 @@ const WORK_BUBBLES = {
 };
 
 const MEETING_LINES = [
-  "Fokus target hari ini?",
-  "Riset sudah siap!",
-  "Aku langsung eksekusi.",
-  "Oke, nanti aku cek.",
-  "Ide ini keren banget!",
-  "Gas lanjut tahap akhir."
+  "Fokus target hari ini?", "Riset sudah siap!", "Aku langsung eksekusi.",
+  "Oke, nanti aku cek.", "Ide ini keren banget!", "Gas lanjut tahap akhir."
 ];
 
 const THEMES = {
   cozy: {
-    uiDark: false,
-    skyDay: 0xf4e8d4,
-    skyNight: 0x161b2e,
-    floorEven: 0xd9a774,
-    floorOdd: 0xc89563,
-    wall: 0xf7eee0,
-    trim: 0x8b6240,
-    slab: 0x6b4f3a,
-    baseRim: 0x453226,
-    deskTop: 0xb98253,
-    deskLeg: 0x4b5563,
-    rug: 0x7aa599,
-    meetingTop: 0xe6c8a2,
-    shelf: 0x7c5333,
-    windowDay: 0x9bd7f5,
-    windowNight: 0x1d2d50,
-    signBg: "#2e221a",
-    signBorder: "#e8a87c",
-    signText: "#fff3e0",
-    neon: 0xf59e0b,
-    neonIntensity: 0.25
+    uiDark: false, skyDay: 0xf4e8d4, skyNight: 0x161b2e,
+    floorEven: 0xd9a774, floorOdd: 0xc89563, wall: 0xf7eee0, trim: 0x8b6240,
+    slab: 0x6b4f3a, baseRim: 0x453226, deskTop: 0xb98253, deskLeg: 0x4b5563,
+    rug: 0x7aa599, meetingTop: 0xe6c8a2, shelf: 0x7c5333,
+    windowDay: 0x9bd7f5, windowNight: 0x1d2d50,
+    signBg: "#2e221a", signBorder: "#e8a87c", signText: "#fff3e0",
+    neon: 0xf59e0b, neonIntensity: 0.25
   },
   cyber: {
-    uiDark: true,
-    skyDay: 0x131b2e,
-    skyNight: 0x070a14,
-    floorEven: 0x1e293b,
-    floorOdd: 0x172033,
-    wall: 0x1a2234,
-    trim: 0x38bdf8,
-    slab: 0x0f172a,
-    baseRim: 0x0ea5e9,
-    deskTop: 0x263449,
-    deskLeg: 0x0b1120,
-    rug: 0x312e81,
-    meetingTop: 0x1e2b42,
-    shelf: 0x0f172a,
-    windowDay: 0x0c4a6e,
-    windowNight: 0x081326,
-    signBg: "#0b1120",
-    signBorder: "#38bdf8",
-    signText: "#7dd3fc",
-    neon: 0x22d3ee,
-    neonIntensity: 1.8
+    uiDark: true, skyDay: 0x131b2e, skyNight: 0x070a14,
+    floorEven: 0x1e293b, floorOdd: 0x172033, wall: 0x1a2234, trim: 0x38bdf8,
+    slab: 0x0f172a, baseRim: 0x0ea5e9, deskTop: 0x263449, deskLeg: 0x0b1120,
+    rug: 0x312e81, meetingTop: 0x1e2b42, shelf: 0x0f172a,
+    windowDay: 0x0c4a6e, windowNight: 0x081326,
+    signBg: "#0b1120", signBorder: "#38bdf8", signText: "#7dd3fc",
+    neon: 0x22d3ee, neonIntensity: 1.8
   },
   clean: {
-    uiDark: false,
-    skyDay: 0xe9eef5,
-    skyNight: 0x141a24,
-    floorEven: 0xf1f5f9,
-    floorOdd: 0xe2e8f0,
-    wall: 0xffffff,
-    trim: 0x94a3b8,
-    slab: 0xcbd5e1,
-    baseRim: 0x64748b,
-    deskTop: 0xe5e7eb,
-    deskLeg: 0x334155,
-    rug: 0x93c5fd,
-    meetingTop: 0xf8fafc,
-    shelf: 0x64748b,
-    windowDay: 0xbfe3ff,
-    windowNight: 0x1f2937,
-    signBg: "#0f172a",
-    signBorder: "#3b82f6",
-    signText: "#f8fafc",
-    neon: 0x3b82f6,
-    neonIntensity: 0.35
+    uiDark: false, skyDay: 0xe9eef5, skyNight: 0x141a24,
+    floorEven: 0xf1f5f9, floorOdd: 0xe2e8f0, wall: 0xffffff, trim: 0x94a3b8,
+    slab: 0xcbd5e1, baseRim: 0x64748b, deskTop: 0xe5e7eb, deskLeg: 0x334155,
+    rug: 0x93c5fd, meetingTop: 0xf8fafc, shelf: 0x64748b,
+    windowDay: 0xbfe3ff, windowNight: 0x1f2937,
+    signBg: "#0f172a", signBorder: "#3b82f6", signText: "#f8fafc",
+    neon: 0x3b82f6, neonIntensity: 0.35
   }
 };
 
@@ -227,7 +159,9 @@ const STATE_LABELS = {
   water: "Isi air minum",
   meeting: "Rapat tim",
   wave: "Menyapa",
-  walking: "Berjalan"
+  walking: "Berjalan",
+  ai_wait: "Menunggu giliran AI",
+  speaking: "Menjawab misi AI"
 };
 
 let scene, camera, renderer, controls;
@@ -242,6 +176,13 @@ let meetingTicker = 0;
 let meetingSpeakerIdx = 0;
 let toastTimer = null;
 
+// Status misi AI
+let aiSettings = window.HeyriyzAI.loadSettings();
+let isMissionRunning = false;
+let activeSpeakerId = null;
+let missionAbortController = null;
+let currentMissionRecord = null;
+
 const themeRefs = {
   floorEven: [], floorOdd: [], walls: [], trims: [], slabs: [], baseRims: [],
   deskTops: [], deskLegs: [], rugs: [], meetingTops: [], shelves: [], windows: []
@@ -251,7 +192,7 @@ const serverLeds = [];
 const steamParticles = [];
 const dustMotes = [];
 const clickableMeshes = [];
-const runtimes = []; // { data, deskGroup, deskMats, monitorMat, char, labelSprite, bubble, state, ... }
+const runtimes = [];
 
 let signCanvas, signCtx, signTex;
 let clockHourGroup, clockMinGroup;
@@ -263,11 +204,7 @@ const DEFAULT_TARGET = new THREE.Vector3(-0.2, 1.0, -0.2);
 const FLOOR_Y = 0.04;
 
 function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+  return window.HeyriyzAI.escapeHtml(str);
 }
 
 function removeFromArray(arr, item) {
@@ -280,7 +217,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.remove("hidden");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
 }
 
 function lerpAngle(current, target, alpha) {
@@ -304,31 +241,24 @@ function roundRectPath(ctx, x, y, w, h, r) {
 
 function addBox(parent, w, h, d, colorOrMat, x, y, z, opts = {}) {
   const geo = new THREE.BoxGeometry(w, h, d);
-  let mat;
-  if (colorOrMat && colorOrMat.isMaterial) {
-    mat = colorOrMat;
-  } else {
-    mat = new THREE.MeshStandardMaterial({
-      color: colorOrMat,
-      roughness: opts.roughness !== undefined ? opts.roughness : 0.78,
-      metalness: opts.metalness !== undefined ? opts.metalness : 0.08,
-      emissive: opts.emissive !== undefined ? opts.emissive : 0x000000,
-      emissiveIntensity: opts.emissiveIntensity !== undefined ? opts.emissiveIntensity : 0,
-      transparent: !!opts.transparent,
-      opacity: opts.opacity !== undefined ? opts.opacity : 1
-    });
-  }
+  const mat = colorOrMat && colorOrMat.isMaterial
+    ? colorOrMat
+    : new THREE.MeshStandardMaterial({
+        color: colorOrMat,
+        roughness: opts.roughness !== undefined ? opts.roughness : 0.78,
+        metalness: opts.metalness !== undefined ? opts.metalness : 0.08,
+        emissive: opts.emissive !== undefined ? opts.emissive : 0x000000,
+        emissiveIntensity: opts.emissiveIntensity !== undefined ? opts.emissiveIntensity : 0,
+        transparent: !!opts.transparent,
+        opacity: opts.opacity !== undefined ? opts.opacity : 1
+      });
   const mesh = new THREE.Mesh(geo, mat);
   mesh.position.set(x, y, z);
   mesh.castShadow = opts.castShadow !== false;
   mesh.receiveShadow = opts.receiveShadow !== false;
   parent.add(mesh);
-  if (opts.themeKey && themeRefs[opts.themeKey]) {
-    themeRefs[opts.themeKey].push(mat);
-  }
-  if (opts.trackMats) {
-    opts.trackMats.push({ key: opts.themeKey || null, mat });
-  }
+  if (opts.themeKey && themeRefs[opts.themeKey]) themeRefs[opts.themeKey].push(mat);
+  if (opts.trackMats) opts.trackMats.push({ key: opts.themeKey || null, mat });
   return mesh;
 }
 
@@ -348,17 +278,14 @@ function createSignTexture(title, theme) {
   signCtx.lineWidth = 8;
   signCtx.strokeStyle = theme.signBorder;
   signCtx.stroke();
-
   signCtx.fillStyle = theme.signText;
   signCtx.font = "bold 36px monospace";
   signCtx.textAlign = "center";
   signCtx.textBaseline = "middle";
   signCtx.fillText(title.toUpperCase(), 256, 62);
-
   signCtx.fillStyle = theme.signBorder;
   signCtx.font = "600 18px monospace";
   signCtx.fillText("AI VOXEL HQ • EST. 2026", 256, 106);
-
   signTex.needsUpdate = true;
   return signTex;
 }
@@ -397,12 +324,10 @@ function createLabelSprite(emp) {
   ctx.lineWidth = 4;
   ctx.strokeStyle = emp.shirtColor;
   ctx.stroke();
-
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 24px sans-serif";
   ctx.textAlign = "center";
   ctx.fillText(emp.name.slice(0, 14), 128, 36);
-
   ctx.fillStyle = "#cbd5e1";
   ctx.font = "bold 16px monospace";
   ctx.fillText(emp.role.toUpperCase().slice(0, 18), 128, 58);
@@ -418,65 +343,108 @@ function createLabelSprite(emp) {
   return sprite;
 }
 
+function wrapTwoLines(ctx, text, maxWidth) {
+  const words = String(text || "").split(/\s+/).filter(Boolean);
+  if (!words.length) return [""];
+  const lines = [];
+  let line = "";
+  for (const w of words) {
+    const test = line ? line + " " + w : w;
+    if (ctx.measureText(test).width <= maxWidth) {
+      line = test;
+    } else {
+      if (line) lines.push(line);
+      line = w;
+      if (lines.length === 1) break;
+    }
+  }
+  if (line && lines.length < 2) lines.push(line);
+  if (lines.length === 2 && ctx.measureText(lines[1]).width > maxWidth) {
+    while (lines[1].length > 3 && ctx.measureText(lines[1] + "…").width > maxWidth) {
+      lines[1] = lines[1].slice(0, -1);
+    }
+    lines[1] += "…";
+  }
+  return lines;
+}
+
 function createBubbleSystem(accentColor) {
   const canvas = document.createElement("canvas");
-  canvas.width = 384;
-  canvas.height = 112;
+  canvas.width = 400;
+  canvas.height = 128;
   const ctx = canvas.getContext("2d");
   const tex = new THREE.CanvasTexture(canvas);
   tex.encoding = THREE.sRGBEncoding;
   const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, opacity: 0 });
   const sprite = new THREE.Sprite(mat);
-  sprite.scale.set(2.55, 0.75, 1);
-  sprite.position.set(0, 2.95, 0);
-  sprite.renderOrder = 22;
+  sprite.scale.set(2.75, 0.88, 1);
+  sprite.position.set(0, 3.0, 0);
+  sprite.renderOrder = 24;
   sprite.visible = false;
 
   return {
     sprite,
-    canvas,
-    ctx,
-    tex,
-    mat,
-    accentColor,
-    lastText: "",
+    lastKey: "",
     timer: 0,
-    set(text, duration = 3.2) {
+    sticky: false,
+    set(text, duration = 3.2, opts = {}) {
+      const sticky = !!opts.sticky;
+      const borderCol = opts.borderColor || accentColor;
+      const bgCol = opts.bgColor || "#ffffff";
+      const textCol = opts.textColor || "#0f172a";
+      const key = text + "|" + borderCol + "|" + bgCol;
       this.timer = duration;
-      if (this.lastText !== text) {
-        this.lastText = text;
-        ctx.clearRect(0, 0, 384, 112);
-        roundRectPath(ctx, 14, 10, 356, 74, 24);
-        ctx.fillStyle = "#ffffff";
+      this.sticky = sticky;
+
+      if (this.lastKey !== key) {
+        this.lastKey = key;
+        ctx.clearRect(0, 0, 400, 128);
+        roundRectPath(ctx, 14, 10, 372, 88, 24);
+        ctx.fillStyle = bgCol;
         ctx.fill();
         ctx.lineWidth = 6;
-        ctx.strokeStyle = this.accentColor;
+        ctx.strokeStyle = borderCol;
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.moveTo(176, 82);
-        ctx.lineTo(192, 104);
-        ctx.lineTo(208, 82);
+        ctx.moveTo(184, 96);
+        ctx.lineTo(200, 120);
+        ctx.lineTo(216, 96);
         ctx.closePath();
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = bgCol;
         ctx.fill();
         ctx.lineWidth = 5;
-        ctx.strokeStyle = this.accentColor;
+        ctx.strokeStyle = borderCol;
         ctx.stroke();
-        ctx.fillRect(179, 77, 26, 8);
+        ctx.fillRect(187, 91, 26, 9);
 
-        ctx.fillStyle = "#0f172a";
-        ctx.font = "bold 26px sans-serif";
+        ctx.fillStyle = textCol;
+        ctx.font = "bold 23px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        const clipped = text.length > 23 ? text.slice(0, 22) + "…" : text;
-        ctx.fillText(clipped, 192, 48);
+        const lines = wrapTwoLines(ctx, text, 332);
+        if (lines.length === 1) {
+          ctx.fillText(lines[0], 200, 54);
+        } else {
+          ctx.fillText(lines[0], 200, 40);
+          ctx.fillText(lines[1], 200, 68);
+        }
         tex.needsUpdate = true;
       }
       sprite.visible = true;
       mat.opacity = 1;
     },
+    clear() {
+      this.sticky = false;
+      this.timer = 0;
+      sprite.visible = false;
+      mat.opacity = 0;
+    },
     tick(dt) {
+      if (this.sticky) {
+        mat.opacity = 1;
+        return;
+      }
       if (this.timer > 0) {
         this.timer -= dt;
         mat.opacity = this.timer < 0.45 ? Math.max(0, this.timer / 0.45) : 1;
@@ -712,7 +680,6 @@ function buildDeskMesh(emp) {
       clickableMeshes.push(obj);
     }
   });
-
   scene.add(desk);
   return { desk, trackMats, monitorMat };
 }
@@ -723,19 +690,13 @@ function buildVoxelCharacter(emp) {
   const hair = emp.hairColor || "#1e293b";
   const hairStyle = emp.hairStyle || def.hairStyle || "short";
   const accessory = emp.accessory || def.accessory || "badge";
-  const pants = "#1f2937";
-  const shoe = "#0f172a";
 
   const root = new THREE.Group();
-
-  // Cincin seleksi di lantai
   const ring = new THREE.Mesh(
     new THREE.RingGeometry(0.46, 0.62, 24),
     new THREE.MeshBasicMaterial({
       color: new THREE.Color(emp.shirtColor),
-      transparent: true,
-      opacity: 0.85,
-      side: THREE.DoubleSide
+      transparent: true, opacity: 0.9, side: THREE.DoubleSide
     })
   );
   ring.rotation.x = -Math.PI / 2;
@@ -743,26 +704,22 @@ function buildVoxelCharacter(emp) {
   ring.visible = false;
   root.add(ring);
 
-  // Tubuh utama (hadap depan = +Z)
   const body = new THREE.Group();
   root.add(body);
 
-  // Kaki (pivot pinggul y = 0.52)
   const leftLeg = new THREE.Group();
   leftLeg.position.set(0.13, 0.52, 0);
-  addBox(leftLeg, 0.21, 0.42, 0.22, pants, 0, -0.21, 0);
-  addBox(leftLeg, 0.22, 0.12, 0.28, shoe, 0, -0.46, 0.03);
+  addBox(leftLeg, 0.21, 0.42, 0.22, 0x1f2937, 0, -0.21, 0);
+  addBox(leftLeg, 0.22, 0.12, 0.28, 0x0f172a, 0, -0.46, 0.03);
   body.add(leftLeg);
 
   const rightLeg = new THREE.Group();
   rightLeg.position.set(-0.13, 0.52, 0);
-  addBox(rightLeg, 0.21, 0.42, 0.22, pants, 0, -0.21, 0);
-  addBox(rightLeg, 0.22, 0.12, 0.28, shoe, 0, -0.46, 0.03);
+  addBox(rightLeg, 0.21, 0.42, 0.22, 0x1f2937, 0, -0.21, 0);
+  addBox(rightLeg, 0.22, 0.12, 0.28, 0x0f172a, 0, -0.46, 0.03);
   body.add(rightLeg);
 
-  // Torso
   addBox(body, 0.52, 0.52, 0.30, emp.shirtColor, 0, 0.78, 0);
-  // Kerah leher kecil
   addBox(body, 0.22, 0.08, 0.22, skin, 0, 1.05, 0);
 
   if (accessory === "tie") {
@@ -770,12 +727,10 @@ function buildVoxelCharacter(emp) {
     addBox(body, 0.08, 0.32, 0.04, 0x0f172a, 0, 0.80, 0.16);
     addBox(body, 0.10, 0.07, 0.04, 0xef4444, 0, 0.65, 0.16);
   } else {
-    // ID badge kecil di dada kiri
     addBox(body, 0.11, 0.14, 0.03, 0xffffff, 0.14, 0.85, 0.16, { castShadow: false });
     addBox(body, 0.08, 0.04, 0.035, 0x38bdf8, 0.14, 0.89, 0.162, { castShadow: false });
   }
 
-  // Lengan kiri (+X) & kanan (-X) pivot di bahu y = 1.00
   const leftArm = new THREE.Group();
   leftArm.position.set(0.35, 1.00, 0);
   addBox(leftArm, 0.18, 0.32, 0.18, emp.shirtColor, 0, -0.16, 0);
@@ -786,7 +741,6 @@ function buildVoxelCharacter(emp) {
   rightArm.position.set(-0.35, 1.00, 0);
   addBox(rightArm, 0.18, 0.32, 0.18, emp.shirtColor, 0, -0.16, 0);
   addBox(rightArm, 0.16, 0.13, 0.16, skin, 0, -0.37, 0);
-  // Cangkir kopi (hanya terlihat saat ngopi)
   const heldCup = new THREE.Group();
   heldCup.position.set(0, -0.40, 0.12);
   addBox(heldCup, 0.14, 0.16, 0.14, 0xffffff, 0, 0, 0, { castShadow: false });
@@ -795,23 +749,18 @@ function buildVoxelCharacter(emp) {
   rightArm.add(heldCup);
   body.add(rightArm);
 
-  // Kepala chibi voxel
   const head = new THREE.Group();
   head.position.set(0, 1.08, 0);
   addBox(head, 0.56, 0.52, 0.52, skin, 0, 0.26, 0);
 
-  // Mata & pipi
   const leftEye = addBox(head, 0.08, 0.10, 0.03, 0x0f172a, 0.12, 0.26, 0.262, { castShadow: false });
   const rightEye = addBox(head, 0.08, 0.10, 0.03, 0x0f172a, -0.12, 0.26, 0.262, { castShadow: false });
   addBox(head, 0.03, 0.03, 0.032, 0xffffff, 0.135, 0.285, 0.268, { castShadow: false });
   addBox(head, 0.03, 0.03, 0.032, 0xffffff, -0.105, 0.285, 0.268, { castShadow: false });
-  // Blush pipi halus
   addBox(head, 0.08, 0.045, 0.025, 0xfda4af, 0.19, 0.18, 0.26, { transparent: true, opacity: 0.7, castShadow: false });
   addBox(head, 0.08, 0.045, 0.025, 0xfda4af, -0.19, 0.18, 0.26, { transparent: true, opacity: 0.7, castShadow: false });
-  // Senyum kecil
   addBox(head, 0.12, 0.03, 0.025, 0x7c2d12, 0, 0.14, 0.262, { castShadow: false });
 
-  // Gaya rambut
   if (hairStyle === "cap") {
     addBox(head, 0.60, 0.18, 0.56, emp.shirtColor, 0, 0.49, 0);
     addBox(head, 0.54, 0.06, 0.26, emp.shirtColor, 0, 0.42, 0.34);
@@ -837,7 +786,6 @@ function buildVoxelCharacter(emp) {
     }
   }
 
-  // Aksesori kepala
   if (accessory === "glasses") {
     addBox(head, 0.17, 0.13, 0.03, 0x0f172a, 0.125, 0.26, 0.278, { transparent: true, opacity: 0.45, castShadow: false });
     addBox(head, 0.17, 0.13, 0.03, 0x0f172a, -0.125, 0.26, 0.278, { transparent: true, opacity: 0.45, castShadow: false });
@@ -855,7 +803,6 @@ function buildVoxelCharacter(emp) {
 
   const labelSprite = createLabelSprite(emp);
   root.add(labelSprite);
-
   const bubble = createBubbleSystem(emp.shirtColor);
   root.add(bubble.sprite);
 
@@ -865,8 +812,8 @@ function buildVoxelCharacter(emp) {
       clickableMeshes.push(obj);
     }
   });
-
   scene.add(root);
+
   return {
     root, body, head, leftLeg, rightLeg, leftArm, rightArm,
     leftEye, rightEye, heldCup, ring, labelSprite, bubble
@@ -907,7 +854,6 @@ function buildPath(fx, fz, tx, tz, customEndEntry = null) {
     pts.push({ x: tx, z: tz });
     return pts;
   }
-
   const startAisle = nearestAisleX(fx);
   const startSafeZ = fz > 4.2 ? 5.9 : nearestCrossZ(fz);
   pts.push({ x: fx, z: startSafeZ });
@@ -921,23 +867,17 @@ function buildPath(fx, fz, tx, tz, customEndEntry = null) {
     pts.push({ x: startAisle, z: crossZ });
     pts.push({ x: targetAisle, z: crossZ });
   }
-
   if (customEndEntry && customEndEntry.length) {
     customEndEntry.forEach((p) => pts.push({ x: p[0], z: p[1] }));
   } else {
-    const endSafeZ = tz > 4.2 ? 5.9 : tz;
-    pts.push({ x: targetAisle, z: endSafeZ });
+    pts.push({ x: targetAisle, z: tz > 4.2 ? 5.9 : tz });
   }
-
   pts.push({ x: tx, z: tz });
 
-  // Buang titik terlalu rapat
   const cleaned = [];
   for (const p of pts) {
     const prev = cleaned[cleaned.length - 1];
-    if (!prev || Math.hypot(p.x - prev.x, p.z - prev.z) > 0.2) {
-      cleaned.push(p);
-    }
+    if (!prev || Math.hypot(p.x - prev.x, p.z - prev.z) > 0.2) cleaned.push(p);
   }
   return cleaned;
 }
@@ -958,7 +898,23 @@ function setPose(rt, dt, t) {
     c.body.position.y = Math.abs(sw) * 0.08;
     c.head.rotation.y = Math.sin(t * 2 + rt.phase) * 0.06;
     c.root.position.y = THREE.MathUtils.lerp(c.root.position.y, FLOOR_Y, Math.min(1, dt * 12));
-  } else if (rt.state === "typing") {
+  } else if (rt.isSpeaking) {
+    if (rt.sittingInMeeting || rt.state === "typing") {
+      c.leftLeg.rotation.x = -Math.PI / 2;
+      c.rightLeg.rotation.x = -Math.PI / 2;
+      c.root.position.y = THREE.MathUtils.lerp(c.root.position.y, rt.state === "typing" ? 0.28 : 0.21, Math.min(1, dt * 10));
+    } else {
+      c.leftLeg.rotation.x = 0;
+      c.rightLeg.rotation.x = 0;
+      c.root.position.y = THREE.MathUtils.lerp(c.root.position.y, FLOOR_Y, Math.min(1, dt * 10));
+    }
+    c.leftArm.rotation.x = -0.85 + Math.sin(t * 7 + rt.phase) * 0.35;
+    c.rightArm.rotation.x = -0.85 - Math.sin(t * 6.5 + rt.phase) * 0.35;
+    c.rightArm.rotation.z = -0.18;
+    c.leftArm.rotation.z = 0.18;
+    c.body.position.y = Math.abs(Math.sin(t * 5.2 + rt.phase)) * 0.05;
+    c.head.rotation.y = Math.sin(t * 2.8 + rt.phase) * 0.18;
+  } else if (rt.state === "typing" || (rt.state === "ai_wait" && rt.data.deskPosition && !rt.sittingInMeeting)) {
     c.leftLeg.rotation.x = -Math.PI / 2;
     c.rightLeg.rotation.x = -Math.PI / 2;
     const tap = Math.sin(t * 14 + rt.phase);
@@ -975,6 +931,7 @@ function setPose(rt, dt, t) {
     c.leftArm.rotation.x = -0.55 + Math.sin(t * 2.8 + rt.phase) * 0.18;
     c.rightArm.rotation.x = -0.55 - Math.sin(t * 2.4 + rt.phase) * 0.18;
     c.rightArm.rotation.z = 0;
+    c.leftArm.rotation.z = 0;
     c.body.position.y = Math.sin(t * 2.5 + rt.phase) * 0.015;
     c.head.rotation.y = Math.sin(t * 1.5 + rt.phase) * 0.26;
     c.root.position.y = THREE.MathUtils.lerp(c.root.position.y, 0.21, Math.min(1, dt * 10));
@@ -999,22 +956,19 @@ function setPose(rt, dt, t) {
     c.head.rotation.y = 0;
     c.root.position.y = THREE.MathUtils.lerp(c.root.position.y, FLOOR_Y, Math.min(1, dt * 10));
   } else {
-    // thinking / water / berdiri rapat
     c.leftLeg.rotation.x = 0;
     c.rightLeg.rotation.x = 0;
     c.leftArm.rotation.x = Math.sin(t * 2 + rt.phase) * 0.12;
     c.rightArm.rotation.x = -0.35 + Math.sin(t * 2.5 + rt.phase) * 0.16;
     c.rightArm.rotation.z = 0;
+    c.leftArm.rotation.z = 0;
     c.body.position.y = Math.sin(t * 2.2 + rt.phase) * 0.02;
     c.head.rotation.y = Math.sin(t * 1.3 + rt.phase) * 0.22;
     c.root.position.y = THREE.MathUtils.lerp(c.root.position.y, FLOOR_Y, Math.min(1, dt * 10));
   }
 
-  // Kedip mata acak
   rt.blinkTimer -= dt;
-  if (rt.blinkTimer <= 0) {
-    rt.blinkTimer = 3.2 + Math.random() * 3.5;
-  }
+  if (rt.blinkTimer <= 0) rt.blinkTimer = 3.2 + Math.random() * 3.5;
   const eyeY = rt.blinkTimer < 0.14 ? 0.12 : 1;
   c.leftEye.scale.y = eyeY;
   c.rightEye.scale.y = eyeY;
@@ -1045,18 +999,17 @@ function sendToGoal(rt, goalState, targetX, targetZ, faceYaw, duration, bubbleTe
 }
 
 function assignAction(rt, action, customBubble = null) {
+  if (rt.isMissionLocked && action !== "meeting") return;
   if (action === "work") {
     if (rt.data.deskPosition) {
       const [dx, dz] = rt.data.deskPosition;
       const pool = WORK_BUBBLES[rt.data.role] || ["Fokus kerja...", "Lagi eksekusi", "Proses tugas"];
-      const line = customBubble || pool[Math.floor(Math.random() * pool.length)];
-      sendToGoal(rt, "typing", dx, dz + 0.92, Math.PI, 12 + Math.random() * 12, line);
+      sendToGoal(rt, "typing", dx, dz + 0.92, Math.PI, 12 + Math.random() * 12, customBubble || pool[Math.floor(Math.random() * pool.length)]);
     } else {
       sendToGoal(rt, "thinking", 0.8 + (Math.random() - 0.5) * 1.4, -4.85, Math.PI, 9 + Math.random() * 6, customBubble || "Mobile mode!");
     }
   } else if (action === "coffee") {
-    const spread = (Math.random() - 0.5) * 1.1;
-    sendToGoal(rt, "coffee", -5.85, -1.2 + spread, -Math.PI / 2, 6 + Math.random() * 3, customBubble || "Ngopi dulu~");
+    sendToGoal(rt, "coffee", -5.85, -1.2 + (Math.random() - 0.5) * 1.1, -Math.PI / 2, 6 + Math.random() * 3, customBubble || "Ngopi dulu~");
   } else if (action === "water") {
     sendToGoal(rt, "water", 2.9, -4.85, Math.PI, 5 + Math.random() * 2, customBubble || "Isi air dulu");
   } else if (action === "kanban") {
@@ -1073,12 +1026,16 @@ function assignAction(rt, action, customBubble = null) {
     const idx = Math.max(0, runtimes.indexOf(rt)) % MEETING_SPOTS.length;
     const spot = MEETING_SPOTS[idx];
     const face = Math.atan2(4.85 - spot.x, 0.8 - spot.z);
-    sendToGoal(rt, "meeting", spot.x, spot.z, face, 18, customBubble || "Siap rapat!", spot.entry, spot.sit);
+    sendToGoal(rt, "meeting", spot.x, spot.z, face, rt.isMissionLocked ? 600 : 18, customBubble || null, spot.entry, spot.sit);
   }
 }
 
 function triggerAllMeeting() {
   if (runtimes.length === 0) return;
+  if (isMissionRunning) {
+    showToast("Tunggu misi AI selesai atau klik Hentikan.");
+    return;
+  }
   runtimes.forEach((rt, idx) => {
     const spot = MEETING_SPOTS[idx % MEETING_SPOTS.length];
     const face = Math.atan2(4.85 - spot.x, 0.8 - spot.z);
@@ -1088,13 +1045,39 @@ function triggerAllMeeting() {
   showToast("Semua karyawan menuju ruang rapat!");
 }
 
+function focusCameraOn(rt) {
+  if (!rt) return;
+  const p = rt.char.root.position;
+  focusGoal = {
+    target: new THREE.Vector3(p.x, 1.0, p.z),
+    cam: new THREE.Vector3(p.x + 7.2, 6.6, p.z + 7.2)
+  };
+}
+
+function syncMissionTargetDropdown() {
+  const sel = document.getElementById("mission-target");
+  if (!sel) return;
+  const prev = sel.value;
+  sel.innerHTML = "";
+  runtimes.forEach((rt) => {
+    const opt = document.createElement("option");
+    opt.value = rt.data.id;
+    opt.textContent = rt.data.name + " — " + rt.data.role;
+    sel.appendChild(opt);
+  });
+  if (prev && runtimes.some((r) => r.data.id === prev)) sel.value = prev;
+}
+
+function updateProviderBadge() {
+  const info = window.HeyriyzAI.PROVIDERS[aiSettings.provider] || window.HeyriyzAI.PROVIDERS.mock;
+  document.getElementById("ai-provider-badge").textContent = "AI: " + info.label;
+}
+
 function spawnEmployee(emp, enterFromDoor = false) {
   let deskInfo = null;
   if (emp.deskPosition) {
     deskInfo = buildDeskMesh(emp);
-    if (enterFromDoor) {
-      deskInfo.desk.scale.set(0.01, 0.01, 0.01);
-    }
+    if (enterFromDoor) deskInfo.desk.scale.set(0.01, 0.01, 0.01);
   }
 
   const char = buildVoxelCharacter(emp);
@@ -1112,6 +1095,8 @@ function spawnEmployee(emp, enterFromDoor = false) {
     pendingBubble: null,
     pendingSitMeeting: false,
     sittingInMeeting: false,
+    isMissionLocked: false,
+    isSpeaking: false,
     path: [],
     targetYaw: Math.PI,
     stateTimer: 8 + Math.random() * 10,
@@ -1131,47 +1116,43 @@ function spawnEmployee(emp, enterFromDoor = false) {
     rt.state = "typing";
     runtimes.push(rt);
   } else {
-    const rx = 0.8 + (Math.random() - 0.5) * 1.8;
-    char.root.position.set(rx, FLOOR_Y, -4.8);
+    char.root.position.set(0.8 + (Math.random() - 0.5) * 1.8, FLOOR_Y, -4.8);
     rt.state = "thinking";
     runtimes.push(rt);
   }
 
   updateSubtitle();
   renderRosterList();
+  syncMissionTargetDropdown();
   return rt;
 }
 
 function removeEmployeeById(id) {
+  if (isMissionRunning) {
+    showToast("Tidak bisa memberhentikan karyawan saat misi berjalan.");
+    return;
+  }
   const idx = runtimes.findIndex((r) => r.data.id === id);
   if (idx === -1) return;
   const rt = runtimes[idx];
-
   if (rt.deskGroup) {
-    rt.deskGroup.traverse((obj) => {
-      if (obj.isMesh) removeFromArray(clickableMeshes, obj);
-    });
+    rt.deskGroup.traverse((obj) => obj.isMesh && removeFromArray(clickableMeshes, obj));
     scene.remove(rt.deskGroup);
-    rt.deskMats.forEach((m) => {
-      if (m.key && themeRefs[m.key]) removeFromArray(themeRefs[m.key], m.mat);
-    });
+    rt.deskMats.forEach((m) => m.key && themeRefs[m.key] && removeFromArray(themeRefs[m.key], m.mat));
   }
-
-  rt.char.root.traverse((obj) => {
-    if (obj.isMesh) removeFromArray(clickableMeshes, obj);
-  });
+  rt.char.root.traverse((obj) => obj.isMesh && removeFromArray(clickableMeshes, obj));
   scene.remove(rt.char.root);
 
   runtimes.splice(idx, 1);
   companyData.employees = runtimes.map((r) => r.data);
   saveToStorage();
-
   if (selectedId === id) {
     selectedId = null;
     document.getElementById("desk-card").classList.add("hidden");
   }
   updateSubtitle();
   renderRosterList();
+  syncMissionTargetDropdown();
   showToast(rt.data.name + " telah keluar dari kantor.");
 }
 
@@ -1193,7 +1174,8 @@ function refreshCardIfSelected(id) {
   if (selectedId !== id) return;
   const rt = runtimes.find((r) => r.data.id === id);
   if (!rt) return;
-  document.getElementById("card-status").textContent = "Status: " + (STATE_LABELS[rt.state] || rt.state);
+  const label = rt.isSpeaking ? STATE_LABELS.speaking : (STATE_LABELS[rt.state] || rt.state);
+  document.getElementById("card-status").textContent = "Status: " + label;
 }
 
 function selectEmployee(id, shouldFocus = false) {
@@ -1201,7 +1183,7 @@ function selectEmployee(id, shouldFocus = false) {
   if (!rt) return;
   selectedId = id;
   runtimes.forEach((item) => {
-    item.char.ring.visible = item.data.id === id;
+    item.char.ring.visible = item.data.id === id || item.data.id === activeSpeakerId;
   });
 
   const emp = rt.data;
@@ -1209,17 +1191,10 @@ function selectEmployee(id, shouldFocus = false) {
   document.getElementById("card-role").textContent = emp.role + (emp.deskPosition ? "" : " • Mobile");
   document.getElementById("card-name").textContent = emp.name;
   document.getElementById("card-dept").textContent = "Divisi: " + emp.department;
-  document.getElementById("card-status").textContent = "Status: " + (STATE_LABELS[rt.state] || rt.state);
+  refreshCardIfSelected(id);
   document.getElementById("card-prompt").textContent = emp.systemPrompt;
   document.getElementById("desk-card").classList.remove("hidden");
-
-  if (shouldFocus) {
-    const p = rt.char.root.position;
-    focusGoal = {
-      target: new THREE.Vector3(p.x, 1.0, p.z),
-      cam: new THREE.Vector3(p.x + 7.5, 6.8, p.z + 7.5)
-    };
-  }
+  if (shouldFocus) focusCameraOn(rt);
 }
 
 function renderRosterList() {
@@ -1230,17 +1205,271 @@ function renderRosterList() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "roster-item";
-    const statusText = STATE_LABELS[rt.state] || rt.state;
+    const statusText = rt.isSpeaking ? "Bicara" : (STATE_LABELS[rt.state] || rt.state).split(" ")[0];
     btn.innerHTML =
       '<span class="card-dot" style="background:' + escapeHtml(rt.data.shirtColor) + '"></span>' +
       '<div class="roster-meta">' +
       '<div class="roster-name">' + escapeHtml(rt.data.name) + '</div>' +
       '<div class="roster-sub">' + escapeHtml(rt.data.role) + " • " + escapeHtml(rt.data.department) + '</div>' +
       '</div>' +
-      '<span class="roster-state">' + escapeHtml(statusText.split(" ")[0]) + '</span>';
+      '<span class="roster-state">' + escapeHtml(statusText) + '</span>';
     btn.addEventListener("click", () => selectEmployee(rt.data.id, true));
     list.appendChild(btn);
   });
+}
+
+// === UI & LOGIKA MISI AI (TAHAP 4) ===
+function renderMessageCard(step) {
+  const feed = document.getElementById("mission-feed");
+  const empty = feed.querySelector(".feed-empty");
+  if (empty) empty.remove();
+
+  const card = document.createElement("div");
+  card.className = "msg-card" + (step.isFinalSummary ? " final" : "");
+  card.style.borderLeftColor = step.color || "#3b82f6";
+  card.innerHTML =
+    '<div class="msg-head">' +
+    '<span class="msg-author">' + escapeHtml(step.name) + '</span>' +
+    '<span class="msg-role">' + escapeHtml(step.role) + '</span>' +
+    '</div>' +
+    '<div class="msg-body">' + window.HeyriyzAI.formatMarkdownSafe(step.content) + '</div>';
+  feed.appendChild(card);
+  feed.scrollTop = feed.scrollHeight;
+}
+
+function renderHistoryList() {
+  const list = document.getElementById("mission-history-list");
+  const history = window.HeyriyzAI.loadHistory();
+  list.innerHTML = "";
+  if (history.length === 0) {
+    list.innerHTML = '<div class="feed-empty">Belum ada riwayat misi tersimpan.</div>';
+    return;
+  }
+  history.forEach((rec) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "history-item";
+    const info = window.HeyriyzAI.PROVIDERS[rec.provider]?.label || rec.provider;
+    btn.innerHTML =
+      '<div class="history-title">' + escapeHtml(rec.mission.slice(0, 62)) + (rec.mission.length > 62 ? "…" : "") + '</div>' +
+      '<div class="history-meta">' + escapeHtml(rec.timestamp) + " • " + escapeHtml(info) + " • " + rec.steps.length + ' pesan</div>';
+    btn.addEventListener("click", () => {
+      currentMissionRecord = rec;
+      const feed = document.getElementById("mission-feed");
+      feed.innerHTML = "";
+      rec.steps.forEach((s) => renderMessageCard(s));
+      document.getElementById("mission-actions-row").classList.remove("hidden");
+      document.getElementById("tab-live").click();
+    });
+    list.appendChild(btn);
+  });
+}
+
+function releaseMissionLocks(returnToWork = true) {
+  isMissionRunning = false;
+  activeSpeakerId = null;
+  missionAbortController = null;
+  document.getElementById("btn-run-mission").disabled = false;
+  document.getElementById("btn-stop-mission").disabled = true;
+
+  runtimes.forEach((rt) => {
+    rt.isMissionLocked = false;
+    rt.isSpeaking = false;
+    rt.char.ring.visible = rt.data.id === selectedId;
+    if (rt.char.bubble.sticky) rt.char.bubble.clear();
+    if (returnToWork) rt.stateTimer = 2 + Math.random() * 6;
+  });
+  renderRosterList();
+}
+
+async function startMission(e) {
+  e.preventDefault();
+  if (isMissionRunning) return;
+
+  const mission = document.getElementById("mission-input").value.trim();
+  if (!mission) return;
+
+  const mode = document.getElementById("mission-mode").value;
+  const depth = document.getElementById("mission-depth").value;
+  const targetEmployeeId = document.getElementById("mission-target").value;
+  const includeFinalSummary = document.getElementById("mission-summary").checked;
+  const followSpeaker = document.getElementById("mission-follow").checked;
+
+  aiSettings = window.HeyriyzAI.loadSettings();
+  updateProviderBadge();
+
+  const errBox = document.getElementById("mission-error-box");
+  const progWrap = document.getElementById("mission-progress-wrap");
+  const progBar = document.getElementById("mission-progress-bar");
+  const progText = document.getElementById("mission-progress-text");
+  const feed = document.getElementById("mission-feed");
+  const actionsRow = document.getElementById("mission-actions-row");
+
+  errBox.classList.add("hidden");
+  errBox.textContent = "";
+  actionsRow.classList.add("hidden");
+  feed.innerHTML = "";
+  progWrap.classList.remove("hidden");
+  progBar.style.width = "4%";
+  progText.textContent = "Menyiapkan tim...";
+
+  isMissionRunning = true;
+  missionAbortController = new AbortController();
+  document.getElementById("btn-run-mission").disabled = true;
+  document.getElementById("btn-stop-mission").disabled = false;
+
+  // Kunci dan posisikan karyawan sesuai mode misi
+  runtimes.forEach((rt, idx) => {
+    const involved = mode !== "single" || rt.data.id === targetEmployeeId;
+    rt.isSpeaking = false;
+    rt.isMissionLocked = involved;
+    if (!involved) return;
+    if (mode === "meeting") {
+      const spot = MEETING_SPOTS[idx % MEETING_SPOTS.length];
+      const face = Math.atan2(4.85 - spot.x, 0.8 - spot.z);
+      sendToGoal(rt, "meeting", spot.x, spot.z, face, 600, null, spot.entry, spot.sit);
+    } else if (rt.data.deskPosition) {
+      const [dx, dz] = rt.data.deskPosition;
+      sendToGoal(rt, "ai_wait", dx, dz + 0.92, Math.PI, 600, null);
+    }
+  });
+
+  const employees = runtimes.map((r) => r.data);
+  const stepsDone = [];
+
+  try {
+    await window.HeyriyzAI.runPipeline({
+      employees,
+      mission,
+      mode,
+      targetEmployeeId,
+      depth,
+      includeFinalSummary,
+      settings: aiSettings,
+      signal: missionAbortController.signal,
+      onStepStart({ index, total, employee, stepLabel }) {
+        activeSpeakerId = employee.id;
+        const pct = Math.round((index / total) * 100);
+        progBar.style.width = Math.max(8, pct) + "%";
+        progText.textContent = "Giliran " + (index + 1) + "/" + total + ": " + employee.name + " (" + stepLabel + ") sedang berpikir...";
+
+        runtimes.forEach((rt) => {
+          const isActive = rt.data.id === employee.id;
+          rt.isSpeaking = isActive;
+          rt.char.ring.visible = isActive || rt.data.id === selectedId;
+          if (isActive) {
+            rt.char.bubble.set("Berpikir...", 120, {
+              sticky: true,
+              borderColor: "#38bdf8",
+              bgColor: "#0f172a",
+              textColor: "#f8fafc"
+            });
+            if (followSpeaker) focusCameraOn(rt);
+          }
+          refreshCardIfSelected(rt.data.id);
+        });
+        renderRosterList();
+      },
+      onStepDone({ index, total, step }) {
+        stepsDone.push(step);
+        renderMessageCard(step);
+        progBar.style.width = Math.round(((index + 1) / total) * 100) + "%";
+        progText.textContent = "Selesai " + (index + 1) + "/" + total + ": " + step.name;
+
+        const rt = runtimes.find((r) => r.data.id === step.employeeId);
+        if (rt) {
+          rt.char.bubble.set(window.HeyriyzAI.makeBubbleSummary(step.content), 6.5, { sticky: false });
+          rt.isSpeaking = false;
+        }
+      }
+    });
+
+    const record = {
+      id: "m_" + Date.now().toString(36),
+      mission,
+      mode,
+      provider: aiSettings.provider,
+      timestamp: new Date().toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }),
+      steps: stepsDone
+    };
+    currentMissionRecord = record;
+    const hist = window.HeyriyzAI.loadHistory();
+    hist.unshift(record);
+    window.HeyriyzAI.saveHistory(hist);
+    renderHistoryList();
+    actionsRow.classList.remove("hidden");
+    progText.textContent = "Misi selesai (" + stepsDone.length + " kontribusi)!";
+    showToast("Diskusi tim AI selesai!");
+    releaseMissionLocks(true);
+  } catch (err) {
+    if (err && err.name === "AbortError") {
+      progText.textContent = "Misi dihentikan.";
+      showToast("Misi AI dihentikan.");
+    } else {
+      errBox.textContent = err?.message || "Terjadi kendala saat memanggil AI.";
+      errBox.classList.remove("hidden");
+      progText.textContent = "Terjadi kendala pada panggilan AI.";
+      if (stepsDone.length > 0) {
+        currentMissionRecord = {
+          id: "m_" + Date.now().toString(36),
+          mission,
+          mode,
+          provider: aiSettings.provider,
+          timestamp: new Date().toLocaleString("id-ID"),
+          steps: stepsDone
+        };
+        actionsRow.classList.remove("hidden");
+      }
+    }
+    releaseMissionLocks(true);
+  }
+}
+
+function populateAISettingsForm(providerOverride = null) {
+  const cur = window.HeyriyzAI.loadSettings();
+  const provider = providerOverride || cur.provider;
+  const info = window.HeyriyzAI.PROVIDERS[provider] || window.HeyriyzAI.PROVIDERS.mock;
+
+  document.getElementById("ai-provider").value = provider;
+  document.getElementById("ai-provider-note").textContent = info.note;
+
+  document.getElementById("ai-endpoint-wrap").classList.toggle("hidden", !info.needsEndpoint);
+  document.getElementById("ai-key-wrap").classList.toggle("hidden", provider === "mock");
+  document.getElementById("ai-model-wrap").classList.toggle("hidden", provider === "mock");
+
+  if (!providerOverride) {
+    document.getElementById("ai-api-key").value = cur.apiKey;
+    document.getElementById("ai-max-tokens").value = cur.maxTokens;
+    document.getElementById("ai-delay-ms").value = cur.delayMs;
+  }
+
+  const endpointEl = document.getElementById("ai-endpoint");
+  endpointEl.value = (!providerOverride && cur.endpoint) ? cur.endpoint : info.defaultEndpoint;
+
+  const modelEl = document.getElementById("ai-model");
+  const modelValidForProvider = !providerOverride && cur.model && cur.provider === provider;
+  modelEl.value = modelValidForProvider ? cur.model : info.defaultModel;
+
+  const dl = document.getElementById("ai-model-list");
+  dl.innerHTML = "";
+  info.models.forEach((m) => {
+    const opt = document.createElement("option");
+    opt.value = m;
+    dl.appendChild(opt);
+  });
+
+  document.getElementById("ai-test-result").classList.add("hidden");
+}
+
+function collectAISettingsFromForm() {
+  return {
+    provider: document.getElementById("ai-provider").value,
+    endpoint: document.getElementById("ai-endpoint").value.trim(),
+    apiKey: document.getElementById("ai-api-key").value.trim(),
+    model: document.getElementById("ai-model").value.trim(),
+    maxTokens: Number(document.getElementById("ai-max-tokens").value) || 900,
+    delayMs: Number(document.getElementById("ai-delay-ms").value) || 1200
+  };
 }
 
 function buildDustMotes() {
@@ -1285,7 +1514,6 @@ function applyThemeAndLighting() {
   }
 
   createSignTexture(companyData.companyName || "Heyriyz's Company", t);
-
   if (isNight || currentTheme === "cyber") {
     hemiLight.intensity = isNight ? 0.35 : 0.55;
     sunLight.intensity = isNight ? 0.32 : 0.65;
@@ -1344,12 +1572,73 @@ function setupUI() {
   });
   document.getElementById("roster-close").addEventListener("click", () => roster.classList.add("hidden"));
 
-  document.getElementById("card-close").addEventListener("click", () => {
-    document.getElementById("desk-card").classList.add("hidden");
-    runtimes.forEach((r) => (r.char.ring.visible = false));
-    selectedId = null;
+  // Mission drawer
+  const missionDrawer = document.getElementById("mission-drawer");
+  document.getElementById("btn-mission").addEventListener("click", () => {
+    missionDrawer.classList.toggle("hidden");
+    renderHistoryList();
+  });
+  document.getElementById("mission-close").addEventListener("click", () => missionDrawer.classList.add("hidden"));
+
+  document.getElementById("tab-live").addEventListener("click", () => {
+    document.getElementById("tab-live").classList.add("active");
+    document.getElementById("tab-history").classList.remove("active");
+    document.getElementById("mission-live-panel").classList.remove("hidden");
+    document.getElementById("mission-history-panel").classList.add("hidden");
+  });
+  document.getElementById("tab-history").addEventListener("click", () => {
+    document.getElementById("tab-history").classList.add("active");
+    document.getElementById("tab-live").classList.remove("active");
+    document.getElementById("mission-history-panel").classList.remove("hidden");
+    document.getElementById("mission-live-panel").classList.add("hidden");
+    renderHistoryList();
   });
 
+  document.getElementById("mission-mode").addEventListener("change", (e) => {
+    const mode = e.target.value;
+    document.getElementById("mission-target-wrap").classList.toggle("hidden", mode !== "single");
+    document.getElementById("mission-summary").disabled = mode !== "pipeline";
+  });
+
+  document.getElementById("mission-form").addEventListener("submit", startMission);
+  document.getElementById("btn-stop-mission").addEventListener("click", () => {
+    if (missionAbortController) missionAbortController.abort();
+  });
+
+  document.getElementById("btn-copy-mission").addEventListener("click", async () => {
+    if (!currentMissionRecord) return;
+    const md = window.HeyriyzAI.exportMarkdown(currentMissionRecord);
+    try {
+      await navigator.clipboard.writeText(md);
+      showToast("Hasil diskusi disalin!");
+    } catch (_) {
+      showToast("Gagal menyalin otomatis. Gunakan Unduh .md.");
+    }
+  });
+  document.getElementById("btn-download-mission").addEventListener("click", () => {
+    if (!currentMissionRecord) return;
+    const md = window.HeyriyzAI.exportMarkdown(currentMissionRecord);
+    const blob = new Blob([md], { type: "text/markdown" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "misi-heyriyz-company.md";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Laporan .md diunduh.");
+  });
+  document.getElementById("btn-clear-history").addEventListener("click", () => {
+    window.HeyriyzAI.clearHistory();
+    renderHistoryList();
+    showToast("Riwayat misi dibersihkan.");
+  });
+
+  // Kartu karyawan
+  document.getElementById("card-close").addEventListener("click", () => {
+    document.getElementById("desk-card").classList.add("hidden");
+    selectedId = null;
+    runtimes.forEach((r) => (r.char.ring.visible = r.data.id === activeSpeakerId));
+  });
   document.querySelectorAll(".act-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (!selectedId) return;
@@ -1357,7 +1646,16 @@ function setupUI() {
       if (rt) assignAction(rt, btn.dataset.action);
     });
   });
-
+  document.getElementById("card-assign-ai").addEventListener("click", () => {
+    if (!selectedId) return;
+    missionDrawer.classList.remove("hidden");
+    document.getElementById("tab-live").click();
+    document.getElementById("mission-mode").value = "single";
+    document.getElementById("mission-target-wrap").classList.remove("hidden");
+    document.getElementById("mission-target").value = selectedId;
+    document.getElementById("mission-summary").disabled = true;
+    document.getElementById("mission-input").focus();
+  });
   document.getElementById("card-delete").addEventListener("click", () => {
     if (!selectedId) return;
     if (runtimes.length <= 1) {
@@ -1367,6 +1665,52 @@ function setupUI() {
     removeEmployeeById(selectedId);
   });
 
+  // Modal Pengaturan AI
+  const aiModal = document.getElementById("ai-settings-modal");
+  document.getElementById("btn-ai-settings").addEventListener("click", () => {
+    populateAISettingsForm();
+    aiModal.classList.remove("hidden");
+  });
+  document.getElementById("ai-settings-close").addEventListener("click", () => aiModal.classList.add("hidden"));
+  aiModal.addEventListener("click", (e) => {
+    if (e.target === aiModal) aiModal.classList.add("hidden");
+  });
+  document.getElementById("ai-provider").addEventListener("change", (e) => {
+    populateAISettingsForm(e.target.value);
+  });
+  document.getElementById("btn-toggle-key").addEventListener("click", (e) => {
+    const inp = document.getElementById("ai-api-key");
+    const show = inp.type === "password";
+    inp.type = show ? "text" : "password";
+    e.target.textContent = show ? "Tutup" : "Lihat";
+  });
+  document.getElementById("btn-test-ai").addEventListener("click", async () => {
+    const box = document.getElementById("ai-test-result");
+    box.className = "span-2 test-result";
+    box.textContent = "Menguji koneksi...";
+    box.classList.remove("hidden");
+    try {
+      const msg = await window.HeyriyzAI.testConnection(collectAISettingsFromForm());
+      box.classList.add("ok");
+      box.textContent = msg;
+    } catch (err) {
+      box.classList.add("err");
+      box.textContent = err?.message || "Tes koneksi gagal.";
+    }
+  });
+  document.getElementById("ai-settings-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    aiSettings = window.HeyriyzAI.saveSettings(collectAISettingsFromForm());
+    updateProviderBadge();
+    aiModal.classList.add("hidden");
+    showToast("Pengaturan AI disimpan (" + window.HeyriyzAI.PROVIDERS[aiSettings.provider].label + ").");
+  });
+  document.getElementById("btn-clear-key").addEventListener("click", () => {
+    aiSettings = window.HeyriyzAI.clearApiKey();
+    document.getElementById("ai-api-key").value = "";
+    showToast("API Key dihapus dari browser.");
+  });
+
   // Modal Rekrut
   const recruitModal = document.getElementById("recruit-modal");
   document.getElementById("btn-recruit").addEventListener("click", () => recruitModal.classList.remove("hidden"));
@@ -1374,7 +1718,6 @@ function setupUI() {
   recruitModal.addEventListener("click", (e) => {
     if (e.target === recruitModal) recruitModal.classList.add("hidden");
   });
-
   document.querySelectorAll(".preset-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       const p = ROLE_PRESETS[chip.dataset.preset];
@@ -1387,7 +1730,6 @@ function setupUI() {
       document.getElementById("emp-prompt").value = p.prompt;
     });
   });
-
   document.querySelectorAll(".swatch-btn").forEach((sw) => {
     sw.addEventListener("click", () => {
       document.querySelectorAll(".swatch-btn").forEach((b) => b.classList.remove("active"));
@@ -1395,7 +1737,6 @@ function setupUI() {
       document.getElementById("emp-skin").value = sw.dataset.skin;
     });
   });
-
   document.getElementById("recruit-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("emp-name").value.trim();
@@ -1407,9 +1748,7 @@ function setupUI() {
     const freeSlot = findFreeDeskSlot();
     const newEmp = {
       id: "emp_" + Date.now().toString(36),
-      name,
-      role,
-      department,
+      name, role, department,
       shirtColor: document.getElementById("emp-shirt").value,
       hairColor: document.getElementById("emp-hair").value,
       hairStyle: document.getElementById("emp-hairstyle").value,
@@ -1418,7 +1757,6 @@ function setupUI() {
       deskPosition: freeSlot,
       systemPrompt
     };
-
     companyData.employees.push(newEmp);
     saveToStorage();
     spawnEmployee(newEmp, true);
@@ -1446,7 +1784,6 @@ function setupUI() {
   exportModal.addEventListener("click", (e) => {
     if (e.target === exportModal) exportModal.classList.add("hidden");
   });
-
   document.getElementById("btn-copy-json").addEventListener("click", async () => {
     const val = document.getElementById("export-textarea").value;
     try {
@@ -1458,7 +1795,6 @@ function setupUI() {
       showToast("JSON disalin!");
     }
   });
-
   document.getElementById("btn-download-json").addEventListener("click", () => {
     const val = document.getElementById("export-textarea").value;
     const blob = new Blob([val], { type: "application/json" });
@@ -1470,8 +1806,11 @@ function setupUI() {
     URL.revokeObjectURL(url);
     showToast("File company.json diunduh.");
   });
-
   document.getElementById("btn-reset-team").addEventListener("click", () => {
+    if (isMissionRunning) {
+      showToast("Hentikan misi AI dulu sebelum reset tim.");
+      return;
+    }
     localStorage.removeItem(STORAGE_KEY);
     const ids = runtimes.map((r) => r.data.id);
     ids.forEach((id) => {
@@ -1498,6 +1837,7 @@ function setupUI() {
     if (e.key === "Escape") {
       recruitModal.classList.add("hidden");
       exportModal.classList.add("hidden");
+      aiModal.classList.add("hidden");
     }
   });
 }
@@ -1506,12 +1846,10 @@ function setupRaycaster() {
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   let downX = 0, downY = 0;
-
   renderer.domElement.addEventListener("pointerdown", (e) => {
     downX = e.clientX;
     downY = e.clientY;
   });
-
   renderer.domElement.addEventListener("pointerup", (e) => {
     if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
     const rect = renderer.domElement.getBoundingClientRect();
@@ -1541,7 +1879,6 @@ function animate() {
   const dt = Math.min(clockTimer.getDelta(), 0.05);
   const t = clockTimer.getElapsedTime();
 
-  // Gerak kamera fokus halus
   if (focusGoal) {
     controls.target.lerp(focusGoal.target, dt * 4.5);
     camera.position.lerp(focusGoal.cam, dt * 4.5);
@@ -1565,10 +1902,8 @@ function animate() {
     d.mesh.position.y += Math.sin(t * d.speed + d.phase) * 0.0022;
   });
 
-  // Update semua karyawan
   const meetingActive = [];
   runtimes.forEach((rt, idx) => {
-    // Animasi pop-in meja baru
     if (rt.deskGroup && rt.deskPopProgress < 1) {
       rt.deskPopProgress = Math.min(1, rt.deskPopProgress + dt * 2.8);
       const s = 1 - Math.pow(1 - rt.deskPopProgress, 3);
@@ -1577,10 +1912,16 @@ function animate() {
 
     if (rt.monitorMat) {
       const base = isNight || currentTheme === "cyber" ? 0.55 : 0.28;
-      rt.monitorMat.emissiveIntensity = (rt.state === "typing" ? base + 0.16 : base * 0.55) + Math.sin(t * 2.2 + idx) * 0.06;
+      const boost = rt.isSpeaking ? 0.48 : (rt.state === "typing" ? 0.16 : 0);
+      rt.monitorMat.emissiveIntensity = base + boost + Math.sin(t * (rt.isSpeaking ? 5.5 : 2.2) + idx) * 0.08;
     }
 
-    // Jalan mengikuti waypoints
+    // Denyut cincin pembicara aktif
+    if (rt.char.ring.visible) {
+      const rs = rt.isSpeaking ? 1.0 + Math.sin(t * 7) * 0.12 : 1.0;
+      rt.char.ring.scale.set(rs, rs, 1);
+    }
+
     if (rt.state === "walking" && rt.path.length > 0) {
       const wp = rt.path[0];
       const dx = wp.x - rt.char.root.position.x;
@@ -1604,41 +1945,33 @@ function animate() {
         rt.char.root.position.z += (dz / dist) * speed * dt;
         rt.targetYaw = Math.atan2(dx, dz);
       }
-    } else {
+    } else if (!rt.isMissionLocked) {
       rt.stateTimer -= dt;
       if (rt.stateTimer <= 0) {
         if (rt.state === "typing" || rt.state === "thinking") {
           const r = Math.random();
-          if (r < 0.52) {
-            assignAction(rt, "work");
-          } else if (r < 0.70) {
-            assignAction(rt, "coffee");
-          } else if (r < 0.86) {
-            assignAction(rt, "kanban");
-          } else {
-            assignAction(rt, "water");
-          }
+          if (r < 0.52) assignAction(rt, "work");
+          else if (r < 0.70) assignAction(rt, "coffee");
+          else if (r < 0.86) assignAction(rt, "kanban");
+          else assignAction(rt, "water");
         } else {
           assignAction(rt, "work");
         }
       }
     }
 
-    if (rt.state === "meeting") meetingActive.push(rt);
-
+    if (rt.state === "meeting" && !isMissionRunning) meetingActive.push(rt);
     rt.char.root.rotation.y = lerpAngle(rt.char.root.rotation.y, rt.targetYaw, Math.min(1, dt * 8));
     setPose(rt, dt, t);
     rt.char.bubble.tick(dt);
   });
 
-  // Balon obrolan otomatis saat rapat bareng
   if (meetingActive.length >= 2) {
     meetingTicker -= dt;
     if (meetingTicker <= 0) {
       meetingTicker = 3.2;
       const speaker = meetingActive[meetingSpeakerIdx % meetingActive.length];
-      const line = MEETING_LINES[meetingSpeakerIdx % MEETING_LINES.length];
-      speaker.char.bubble.set(line, 2.9);
+      speaker.char.bubble.set(MEETING_LINES[meetingSpeakerIdx % MEETING_LINES.length], 2.9);
       meetingSpeakerIdx++;
     }
   }
@@ -1659,9 +1992,7 @@ async function init() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.employees) && parsed.employees.length > 0) {
-        loaded = parsed;
-      }
+      if (parsed && Array.isArray(parsed.employees) && parsed.employees.length > 0) loaded = parsed;
     }
   } catch (_) {}
 
@@ -1673,7 +2004,6 @@ async function init() {
   });
 
   scene = new THREE.Scene();
-
   camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 140);
   camera.position.copy(DEFAULT_CAM_POS);
 
@@ -1725,6 +2055,7 @@ async function init() {
   (companyData.employees || DEFAULT_COMPANY.employees).forEach((emp) => spawnEmployee(emp, false));
   buildDustMotes();
   applyThemeAndLighting();
+  updateProviderBadge();
   setupUI();
   setupRaycaster();
 
