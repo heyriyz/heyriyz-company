@@ -12,3 +12,19 @@ Simulasi kantor AI 3D bergaya voxel art berbasis browser yang 100% gratis, modul
   - Auto-retry otomatis untuk error sementara (`429`, `502`, `503`, `504`) dan efek suara notifikasi Web Audio API.
 
 ## Struktur File
+heyriyz-company/
+├── index.html          # Tampilan utama & panel HUD
+├── css/style.css       # Gaya responsif desktop & mobile
+├── js/ai.js            # Modul provider AI, auto-retry & riwayat misi
+├── js/app.js           # Engine kantor 3D voxel, animasi & backup/restore
+└── data/company.json   # Data tim default perusahaan
+
+
+## Cara Pakai di GitHub Pages
+1. Buka **Settings → Pages** pada repository ini.
+2. Pilih Branch **`main`**, folder **`/ (root)`**, lalu klik **Save**.
+3. Buka link GitHub Pages yang muncul.
+4. Klik **`AI Set`** di bar atas (atau klik badge **`AI: Simulasi`**), pilih provider (disarankan **Google Gemini API**), tempel API Key, klik **`Tes Koneksi`**, lalu **`Simpan Pengaturan`**.
+
+## Keamanan
+API Key **tidak pernah** ditulis ke kode repository, tidak ikut di-export ke `company.json`, dan tidak ikut dalam file **Backup Penuh**. Kunci hanya tersimpan lokal di `localStorage` browser pengguna.
